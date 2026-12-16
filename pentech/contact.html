@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의하기 | ㈜펜테크</title>
+<meta name="description" content="㈜펜테크 시공 상담 · 견적 · 협약 · 에어레카 프로젝트 50 문의와 자주 묻는 질문">
+<link rel="stylesheet" href="css/style.css?v=y8">
+<link rel="stylesheet" href="css/contact.css?v=y9">
+</head>
+<body data-page="contact">
+<div id="site-top"></div>
+
+<main id="main">
+  <!-- 페이지 머리 : 제목 · 한 줄 설명 -->
+  <header class="phead"><div class="wrap">
+    <p class="lbl rv">문의하기</p>
+    <h1 class="rv d1">우리 건물에 맞는 방법,<br><em>경험과 데이터</em>로 제안합니다.</h1>
+  </div></header>
+  <nav class="ptabs" data-spy-nav aria-label="문의하기 바로 가기"><div class="wrap">
+    <a href="#ask" class="on">문의하기</a><a href="#faq">자주 묻는 질문</a>
+  </div></nav>
+
+  <!-- 문의 -->
+  <section class="cwrap" id="ask"><div class="wrap">
+    <div class="agrid">
+
+      <!-- 왼쪽: 안내 -->
+      <div class="left">
+        <p class="intro rv">2007년부터 쌓은 현장 경험과 에어레카 AI 진단 데이터를 바탕으로, 건물 상태와 예산에 맞춰 공법을 제안합니다.</p>
+        <ul class="cinfo rv d1">
+          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>고객문의</b><a href="tel:1599-7041">1599-7041</a></div></li>
+          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><b>본사 주소</b><span>인천광역시 서해구 보도진로73번길 10</span></div></li>
+        </ul>
+        <div class="p50 rv d2">
+          <h2><span class="badge">NEW</span>에어레카 프로젝트 50</h2>
+          <p>2027년 외벽 균열 보수, 재도장을 계획 중인 <b>단지 50곳</b>을 선정해 에어레카 <b>1차 서비스를 무료</b>로 제공합니다.</p>
+          <button type="button" class="btn pbtn" data-pick="p50">프로젝트 50으로 문의하기</button>
+          <button type="button" class="vgo" data-yt="b615Dmhrm4k" data-title="AI시대 재도장 건물 유지 보수 시장 판 바꾼다">출범식 영상 보러 가기 →</button>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 문의 양식 -->
+      <form class="form rv d1" id="form" novalidate>
+        <fieldset class="types">
+          <legend>문의 종류<i>*</i></legend>
+          <label><input type="radio" name="type" value="p50"><span><b>프로젝트 50 <em class="new">NEW</em></b><small>에어레카 무료 진단 신청</small></span></label>
+          <label><input type="radio" name="type" value="build" checked><span><b>시공 상담</b><small>누수 · 균열 · 바닥</small></span></label>
+          <label><input type="radio" name="type" value="quote"><span><b>견적 문의</b><small>면적 · 공법별 비용</small></span></label>
+          <label><input type="radio" name="type" value="partner"><span><b>협약 문의</b><small>시공 협력 · 자재 · 지역</small></span></label>
+        </fieldset>
+        <p class="hint" id="typeHint"></p>
+
+        <div class="row2">
+          <div class="f"><label for="org" id="orgLabel">단지 · 건물명<i>*</i></label><input id="org" name="org" placeholder="○○ 아파트" required autocomplete="organization"><em class="err"></em></div>
+          <div class="f"><label for="who">담당자<i>*</i></label><input id="who" name="who" placeholder="관리소장 홍길동" required autocomplete="name"><em class="err"></em></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="tel">연락처<i>*</i></label><input id="tel" name="tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" required autocomplete="tel"><em class="err"></em></div>
+          <div class="f"><label for="mail">이메일</label><input id="mail" name="mail" type="email" placeholder="example@email.com" autocomplete="email"><em class="err"></em></div>
+        </div>
+
+        <fieldset class="f where">
+          <legend>시공 부위<i>*</i></legend>
+          <div class="wchips">
+            <label><input type="radio" name="part" value="roof" checked><span>지붕</span></label>
+            <label><input type="radio" name="part" value="wall"><span>외벽</span></label>
+            <label><input type="radio" name="part" value="floor"><span>바닥</span></label>
+            <label><input type="radio" name="part" value="etc"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f"><label for="msg">문의 내용<i>*</i></label>
+          <textarea id="msg" name="msg" rows="5" maxlength="1000" placeholder="건물 연식, 증상(누수 위치 · 균열 등), 희망 시기를 적어 주시면 더 정확히 안내해 드립니다." required></textarea>
+          <div class="cnt"><em class="err"></em><span id="msgCnt">0 / 1000</span></div></div>
+
+        <div class="agree">
+          <label class="ck"><input type="checkbox" id="agree" required><i></i><span>개인 정보 수집에 동의합니다.<small>문의에 대한 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</small></span></label>
+          <em class="err" id="agreeErr"></em>
+        </div>
+
+        <button class="btn submit" type="submit">문의하기</button>
+        <p class="demo">시연 화면입니다. 입력한 내용은 실제로 전송되지 않습니다.</p>
+
+        <!-- 보낸 뒤 화면 -->
+        <div class="done" id="done" hidden>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+          <h3>문의가 접수되었습니다.</h3>
+          <p id="doneTxt"></p>
+          <p class="demo2">시연 화면이라 실제로 전송되지는 않았습니다. 실제 문의는 <a href="tel:1599-7041">1599-7041</a>로 연락해 주세요.</p>
+          <button type="button" class="btn o" id="again">다시 작성하기</button>
+        </div>
+      </form>
+    </div>
+  </div></section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="sec g faq" id="faq"><div class="wrap">
+    <div class="fhead"><div><span class="eb rv">FAQ</span><h2 class="tt rv d1">자주 묻는 질문</h2></div>
+      <label class="search rv d2"><span class="sr">질문 검색</span><input type="search" id="fq" placeholder="검색하기"></label></div>
+    <div class="pills" id="fcats" role="tablist"></div>
+    <div class="acc" id="acc"></div>
+    <p class="empty" id="fempty" hidden>찾는 질문이 없습니다. <a href="tel:1599-7041">1599-7041</a>로 물어봐 주세요.</p>
+    <div class="c"><button type="button" class="fmore" id="fmore">질문 더보기</button></div>
+  </div></section>
+</main>
+
+<div id="site-foot"></div>
+<script src="js/main.js?v=y9"></script>
+<script src="js/faq.js"></script>
+<script>
+/* ---------- 문의 양식 ---------- */
+(() => {
+  const form = document.getElementById('form'), $ = s => form.querySelector(s);
+  const hints = {
+    p50: '2027년 재도장 계획이 있는 단지라면 신청해 주세요. 선정 방법과 일정은 담당자가 안내해 드립니다.',
+    build: '누수 · 균열 위치와 건물 연식을 알려 주시면 맞는 공법을 제안해 드립니다.',
+    quote: '대략적인 면적(㎡)이나 세대 수를 적어 주시면 견적이 더 정확해집니다.',
+    partner: '시공 협력, 자재 공급, 지역 파트너 등 협약 제안을 받습니다.',
+  };
+  const setType = v => {
+    const r = form.querySelector(`input[name=type][value="${v}"]`); if (!r) return;
+    r.checked = true;
+    document.getElementById('typeHint').textContent = hints[v];
+    document.getElementById('orgLabel').innerHTML = (v === 'partner' ? '회사명' : '단지 · 건물명') + '<i>*</i>';
+    $('#org').placeholder = v === 'partner' ? '○○ 건설' : '○○ 아파트';
+    $('#who').placeholder = v === 'partner' ? '영업팀 홍길동' : '관리소장 홍길동';
+    if (v === 'p50') form.querySelector('input[name=part][value=wall]').checked = true;
+  };
+  form.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => setType(r.value)));
+
+  /* 주소로 미리 고르기: contact.html?type=p50&part=wall */
+  const P = new URLSearchParams(location.search);
+  setType(P.get('type') || 'build');
+  if (P.get('part')) { const k = { road: 'floor', poly: 'roof', aireka: 'wall' }[P.get('part')] || P.get('part'); const c = form.querySelector(`input[name=part][value="${k}"]`); if (c) c.checked = true; }
+  if (P.get('type')) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { setType(b.dataset.pick); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#org').focus({ preventScroll: true }), 600); }));
+
+  /* 연락처 자동 하이픈 */
+  $('#tel').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : d.length < 11 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  });
+  $('#msg').addEventListener('input', e => (document.getElementById('msgCnt').textContent = `${e.target.value.length} / 1000`));
+  
+  /* 검사 */
+  const rules = {
+    org: v => v.trim() ? '' : (form.type.value === 'partner' ? '회사명을 적어 주세요.' : '단지 · 건물명을 적어 주세요.'),
+    who: v => v.trim() ? '' : '담당자 이름을 적어 주세요.',
+    tel: v => /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.trim()) ? '' : (v.trim() ? '연락처 형식을 확인해 주세요.' : '연락처를 적어 주세요.'),
+    mail: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : '이메일 형식을 확인해 주세요.',
+    msg: v => v.trim().length >= 5 ? '' : '문의 내용을 5자 이상 적어 주세요.',
+  };
+  const check = id => {
+    const el = $('#' + id), msg = rules[id](el.value), box = el.closest('.f');
+    box.classList.toggle('bad', !!msg); box.querySelector('.err').textContent = msg;
+    el.setAttribute('aria-invalid', !!msg);
+    return !msg;
+  };
+  Object.keys(rules).forEach(id => {
+    const el = $('#' + id);
+    el.addEventListener('blur', () => el.value && check(id));
+    el.addEventListener('input', () => el.closest('.f').classList.contains('bad') && check(id));
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    const ag = $('#agree').checked;
+    document.getElementById('agreeErr').textContent = ag ? '' : '개인 정보 수집에 동의해 주세요.';
+    if (bad.length || !ag) { (bad[0] ? $('#' + bad[0]) : $('#agree')).focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
+    const names = { p50: '프로젝트 50', build: '시공 상담', quote: '견적 문의', partner: '협약 문의' };
+    const parts = [...form.querySelectorAll('input[name=part]:checked')].map(c => c.nextElementSibling.textContent);
+    document.getElementById('doneTxt').innerHTML = `<b>${names[form.type.value]}</b> · ${$('#org').value.replace(/</g, '&lt;')}${parts.length ? ' · ' + parts.join(', ') : ''}<br>담당자가 남겨 주신 연락처로 연락드립니다.`;
+    form.classList.add('sent'); document.getElementById('done').hidden = false;
+  });
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset(); form.classList.remove('sent'); document.getElementById('done').hidden = true;
+    form.querySelectorAll('.bad').forEach(b => b.classList.remove('bad')); document.getElementById('msgCnt').textContent = '0 / 1000';
+    setType('build');
+  });
+})();
+
+/* ---------- 자주 묻는 질문 ---------- */
+(() => {
+  const F = PT_FAQ, cats = ['전체', '루프가드', '월터가드', '펜터가드', '로드가드', '폴리우레아', '방수용어'];
+  const acc = document.getElementById('acc'), fq = document.getElementById('fq'), more = document.getElementById('fmore');
+  const STEP = 8; let cur = '전체', open = false;
+  document.getElementById('fcats').innerHTML = cats.map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+  const fmt = a => a.split('\n').map(l => l.startsWith('- ') ? `<li>${l.slice(2).replace(/^([^:]+) : /, '<b>$1</b> ')}</li>` : `<p>${l}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`);
+  acc.innerHTML = F.map((f, i) => `<div class="qa" data-c="${f.c}" data-s="${(f.q + ' ' + f.a + ' ' + f.t).toLowerCase()}">
+    <button type="button" aria-expanded="false" aria-controls="a${i}" id="q${i}"><span class="k">${f.c}</span><b>${f.q}</b><i></i></button>
+    <div class="a" id="a${i}" role="region" aria-labelledby="q${i}"><div class="in">${fmt(f.a)}</div></div></div>`).join('');
+  const qas = [...acc.children];
+  const apply = () => {
+    const s = fq.value.trim().toLowerCase(); let n = 0;
+    qas.forEach(q => {
+      const ok = (cur === '전체' || q.dataset.c === cur) && (!s || q.dataset.s.includes(s));
+      q.hidden = !ok || (!open && !s && cur === '전체' && n >= STEP);
+      if (ok) n++;
+    });
+    more.hidden = open || !!s || cur !== '전체' || n <= STEP;
+    document.getElementById('fempty').hidden = n > 0;
+    document.querySelectorAll('#fcats button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
+  };
+  qas.forEach(q => q.querySelector('button').addEventListener('click', e => {
+    const b = e.currentTarget, on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', on); q.classList.toggle('open', on);
+  }));
+  document.getElementById('fcats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; apply(); } });
+  fq.addEventListener('input', apply);
+  more.addEventListener('click', () => { open = true; apply(); });
+  apply();
+  qas[0].querySelector('button').click();
+})();
+</script>
+</body>
+</html>

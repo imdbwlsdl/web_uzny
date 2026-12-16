@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기술 · 공법 | ㈜펜테크</title>
+<meta name="description" content="루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 · 에어레카 — ㈜펜테크 특허 기술과 시공 공정">
+<link rel="stylesheet" href="css/style.css?v=y8">
+<link rel="stylesheet" href="css/tech.css?v=y9">
+</head>
+<body data-page="tech">
+<div id="site-top"></div>
+
+<main id="main">
+  <!-- 페이지 머리 : 제목 · 한 줄 설명 -->
+  <header class="phead"><div class="wrap">
+    <p class="lbl rv">기술 · 공법</p>
+    <h1 class="rv d1">부위마다 다른 하자,<br><em>맞는 공법으로 고칩니다.</em></h1>
+  </div></header>
+
+  <!-- 부위 고르기 (스크롤하면 화면 위에 붙음) -->
+  <nav class="ptabs parts" aria-label="공법 선택"><div class="wrap" id="partTabs" role="tablist"></div></nav>
+
+  <div id="panels"></div>
+</main>
+
+<div id="site-foot"></div>
+<script src="js/main.js?v=y9"></script>
+<script src="js/videos.js"></script>
+<script src="js/tech-data.js?v=t5"></script>
+<script>
+(() => {
+  const T = window.PT_TECH;
+  const num = s => /^[\d.]+$/.test(s) ? `<span data-count="${s}">0</span>` : s;
+
+  /* 영상: 부위별로 고르기 (로드가드는 바닥 영상 중 도로 · 바닥재 영상) */
+  const vids = k => {
+    if (k === 'road') return PT_VIDEOS.filter(v => v.cat === 'floor' && /로드|미끄럼|스텐실|도막형/.test(v.title));
+    if (k === 'floor') return PT_VIDEOS.filter(v => v.cat === 'floor' && !/로드|미끄럼/.test(v.title));
+    return PT_VIDEOS.filter(v => v.cat === k).sort((a, b) => (b.apt ? 1 : 0) - (a.apt ? 1 : 0));
+  };
+
+  /* 탭 버튼 */
+  document.getElementById('partTabs').innerHTML = T.map((t, i) =>
+    `<a href="#${t.key}" role="tab" data-k="${t.key}" title="${t.area}">${t.name}</a>`).join('');
+
+  /* 부위별 화면 만들기 */
+  document.getElementById('panels').innerHTML = T.map((t, i) => {
+    const P = t.problem, V = vids(t.key);
+    return `<article class="part" id="${t.key}" data-part="${t.key}" hidden>
+
+    <!-- 1. 소개 -->
+    <section class="intro"><div class="wrap">
+      <div class="tx">
+        <p class="area rv">${t.en} <i>|</i> ${t.area}</p>
+        <h2 class="name rv d1">${t.name}</h2>
+        <h3 class="tt rv d2">${t.head}</h3>
+        <p class="body rv d3">${t.lead}</p>
+        ${t.big ? `<div class="inum rv d3">${t.big.map(([n, u, l]) => `<div><b>${num(n)}<small>${u}</small></b><span>${l}</span></div>`).join('')}</div>` : ''}
+        ${V[0] ? `<button class="vlink rv d4" type="button" data-yt="${V[0].id}" data-title="${V[0].title}"><i>▶</i>시공 영상 보기</button>` : ''}
+      </div>
+      ${t.ba ? `<figure class="ph bawrap rv">
+        <div class="ba" style="--p:50%">
+          <img class="af" src="${t.ba.after[0]}" alt="${t.ba.after[1]}">
+          <img class="bf" src="${t.ba.before[0]}" alt="${t.ba.before[1]}">
+          <span class="lb l">${(t.ba.labels || ['BEFORE'])[0]}</span><span class="lb r">${(t.ba.labels || [, 'AFTER'])[1]}</span>
+          <span class="line" aria-hidden="true"><i>‹ ›</i></span>
+          <input type="range" min="0" max="100" value="50" aria-label="${(t.ba.labels || ['시공 전'])[0]} · ${(t.ba.labels || [, '시공 후'])[1]} 비교">
+        </div>
+        <figcaption><span>← 끌어서 비교해 보세요 →</span><small>${t.ba.note}</small></figcaption>
+      </figure>` : `<div class="ph rv-img"><img src="${t.img}" alt="${t.name} 시공 사진"></div>`}
+    </div></section>
+
+
+    <!-- 3. 문제 -->
+    <section class="sec g prob"><div class="wrap">
+      <span class="eb rv">문제</span><h3 class="tt rv d1">${P.title}</h3><p class="body rv d2">${P.text}</p>
+      ${P.chain ? `<ol class="chain rv">${P.chain.map(c => `<li>${c}</li>`).join('')}</ol>` : ''}
+      <div class="pitems n${P.items.length}">${P.items.map(([a, b, c], j) => `<div class="card rv d${j % 5}"><span class="no">${String(j + 1).padStart(2, '0')}</span><h4>${a}</h4>${b && b !== '원인' ? `<small class="en">${b}</small>` : ''}<p>${c}</p></div>`).join('')}</div>
+      <div class="pphotos">${P.photos.map(([s, c]) => `<figure class="rv-img"><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+    </div></section>
+
+    <!-- 4. 비교 (있을 때만) -->
+    ${t.compare ? `<section class="sec cmp"><div class="wrap">
+      <span class="eb rv">비교</span><h3 class="tt rv d1">기존 방식과<br><em>무엇이 다를까요?</em></h3>
+      <div class="vs rv d2">
+        <div class="col a"><h4>${t.compare.a}</h4>${t.compare.rows.map(([a, b]) => `<div class="it"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+        <i class="x" aria-hidden="true">VS</i>
+        <div class="col b"><h4>${t.compare.b}</h4>${t.compare.rows.map(([a, , c]) => `<div class="it"><span>${a}</span><b>${c}</b></div>`).join('')}</div>
+      </div>
+    </div></section>` : ''}
+
+    <!-- 5. 핵심 기술 -->
+    ${t.keys ? `<section class="sec keys"><div class="wrap">
+      <span class="eb rv">핵심 기술</span><h3 class="tt rv d1">${t.name}의<br><em>핵심 기술</em></h3>
+      <div class="kgrid n${t.keys.length}${t.keyImgs ? ' kimg' : ''}">${t.keys.map(([h, li], j) => `<div class="k rv d${j}">${t.keyImgs ? `<i class="kb" style="background-image:url(${t.keyImgs[j]})" aria-hidden="true"></i>` : ''}<span class="no">${String(j + 1).padStart(2, '0')}</span><h4>${h}</h4><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+      ${t.keyPhoto ? `<figure class="kphoto rv-img"><img src="${t.keyPhoto[0]}" alt="" loading="lazy"><figcaption>${t.keyPhoto[1]}</figcaption></figure>` : ''}
+    </div></section>` : ''}
+
+    <!-- 6. 공정 -->
+    <section class="sec proc"><div class="wrap">
+      <span class="eb rv">시공 공정</span><h3 class="tt rv d1">시공 공정<br><em>${t.steps.length}단계</em></h3>${t.stepNote ? `<p class="body rv d2">${t.stepNote}</p>` : ''}
+      ${t.stepImgs ? `<div class="sbar rv">${t.stepImgs.length > 1 ? `<div class="sset" role="tablist">${t.stepImgs.map(([l], j) => `<button type="button" role="tab" data-set="${j}" class="${j ? '' : 'on'}" aria-selected="${!j}">${l}</button>`).join('')}</div>` : `<p class="sone">${t.stepImgs[0][0]} 시공 공정</p>`}</div>
+        ${t.stepImgs.map(([l, imgs], j) => `<ol class="pgal n${imgs.length}" data-set="${j}" ${j ? 'hidden' : ''} tabindex="0" aria-label="${l} 시공 공정 사진, 옆으로 넘겨 보세요">${imgs.map((src, k) => `<li class="rv d${k % 3}"><div class="im"><img src="${src}" alt="${l} ${t.stepCap[k][0]} 공정: ${t.stepCap[k][1]}" loading="lazy"><em>${t.stepCap[k][0]}</em></div><b>${t.stepCap[k][1]}</b></li>`).join('')}</ol>`).join('')}
+        <p class="src rv">사진: pentech.kr 시공 공정</p>`
+      : `<ol class="steps n${t.steps.length} rv">${t.steps.map((s, j) => `<li style="--i:${j}"><span class="sn">${String(j + 1).padStart(2, '0')}</span>${t.stepIcons ? `<i class="si" aria-hidden="true">${t.stepIcons[j]}</i>` : ''}<em>STEP ${String(j + 1).padStart(2, '0')}</em><b>${s.replace(' (', '<small>').replace(/\)$/, '</small>')}</b></li>`).join('')}</ol>
+      ${t.stepPhoto ? `<div class="sphoto rv-img" style="background-image:url(${t.stepPhoto})"></div>` : ''}`}
+    </div></section>
+
+    <!-- 7. 시험 · 성능 -->
+    ${t.tests || t.perf || t.timeline ? `<section class="sec perf"><div class="wrap">
+      ${t.tests ? `<span class="eb rv">시험 결과</span><h3 class="tt rv d1">기준보다 높게,<br><em>시험으로 확인한 성능</em></h3>
+        <div class="tests">${[t.tests, t.tests.extra].filter(Boolean).map(tb => `<div class="tb rv"><h4>${tb.title}</h4><table><thead><tr>${(t.tests.head).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b${/^[\d.]+$/.test(r[2]) ? ` class="cnt" data-n="${r[2]}"` : ''}>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}
+      ${t.perf ? `<span class="eb rv">성능</span><h3 class="tt rv d1">주요 성능 지표</h3><ul class="plist">${t.perf.map((p, j) => `<li class="rv d${j}">${p.includes(' — ') ? `<b>${p.split(' — ')[0]}</b><span>${p.split(' — ')[1]}</span>` : `<b>${p}</b>`}</li>`).join('')}</ul>` : ''}
+      ${t.timeline ? `<span class="eb rv">걸어온 길</span><h3 class="tt rv d1">에어레카가<br><em>걸어온 길</em></h3><ol class="tline">${t.timeline.map(([d, x], j) => `<li class="rv d${j}"><b>${d}</b><span>${x}</span></li>`).join('')}</ol>` : ''}
+      ${t.p50 ? `<div class="p50 rv"><div><span class="badge">NEW</span><h4>에어레카 프로젝트 50</h4><p>2027년 외벽 균열 보수 · 재도장 계획이 있는 단지가 신청하면, 50개 단지를 선정해 에어레카 1차 서비스를 무료로 제공합니다.</p><small>2026.11.19 에어레카 출범식 발표 · 옥상남TV 영상 기준</small></div><div class="b"><a class="btn w" href="contact.html?type=p50">프로젝트 50 문의 →</a><button class="more w" type="button" data-yt="b615Dmhrm4k" data-title="AI시대 재도장 건물 유지 보수 시장 판 바꾼다">출범식 영상 보기</button></div></div>` : ''}
+    </div></section>` : ''}
+
+    <!-- 8. 시공 사례 -->
+    ${t.cases ? `<section class="sec cases"><div class="wrap">
+      ${t.caseImgs ? `<span class="eb rv">시공 사례</span><h3 class="tt rv d1">${t.name}로<br>시공한 현장</h3>
+        <div class="cgal n${t.caseImgs.length}" tabindex="0" aria-label="${t.name} 시공 현장 사진, 옆으로 넘겨 보세요">${t.caseImgs.map((s, j) => `<figure class="rv d${j % 3}"><img src="${s}" alt="${t.name} 시공 현장 사진" loading="lazy"></figure>`).join('')}</div>
+        <div class="cnames rv"><b>주요 적용 현장</b><p>${t.cases.join('<i>·</i>')}</p></div>
+        ${t.caseNote ? `<p class="cnote rv">${t.caseNote}</p>` : ''}`
+      : `<div class="cgrid">
+        <div><span class="eb rv">적용 사례</span><h3 class="tt rv d1">적용 사례</h3>
+          <ul class="clist">${t.cases.map((c, j) => `<li class="rv d${j % 5}">${c}</li>`).join('')}</ul>
+          ${t.caseNote ? `<p class="cnote rv">${t.caseNote}</p>` : ''}</div>
+        <div class="cph">${(t.casePhotos || []).map(s => `<div class="rv-img" style="background-image:url(${s})"></div>`).join('')}</div>
+      </div>`}
+    </div></section>` : ''}
+
+    <!-- 10. 영상 : 큰 영상 하나 + 옆 목록 -->
+    ${V.length ? `<section class="sec vids"><div class="wrap">
+      <span class="eb rv">현장 영상</span><h3 class="tt rv d1">현장에서<br>직접 보세요</h3><p class="body rv d2">옥상남TV에서 김진수 대표가 직접 현장을 보여드립니다.</p>
+      <div class="vbox rv d2">
+        <button class="vmain" type="button" data-yt="${V[0].id}" data-title="${V[0].title}">
+          <span class="th"><img src="https://img.youtube.com/vi/${V[0].id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/'+this.closest('[data-yt]').dataset.yt+'/hqdefault.jpg'" alt=""></span>
+          <span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#0C0962"/></svg></span>
+          <span class="cap"><small>옥상남TV · ${t.name}</small><b>${V[0].title}</b></span>
+        </button>
+        <div class="vside">
+          <ol class="vlist">${V.slice(0, 4).map((v, j) => `<li><button type="button" class="${j ? '' : 'on'}" data-v="${v.id}" data-title="${v.title}"><em>${String(j + 1).padStart(2, '0')}</em><span>${v.title}</span></button></li>`).join('')}</ol>
+          <a class="vall" href="cases.html#${t.key === 'road' ? 'floor' : t.key}">${t.name} 영상 모두 보기 <i>→</i></a>
+        </div>
+      </div>
+    </div></section>` : ''}
+
+    <!-- 11. 상담 -->
+    <section class="cta"><div class="bg" style="background-image:url(${t.img})"></div><div class="wrap">
+      <div><h2 class="tt w rv" style="margin:0">${t.cta}</h2>
+        <div class="btns rv d1">${t.p50 ? `<a class="btn w" href="contact.html?type=p50">프로젝트 50 문의 →</a>` : `<a class="btn w" href="contact.html?type=build&part=${t.key}">${t.name} 상담 문의 →</a>`}<a class="btn ow" href="contact.html?type=quote&part=${t.key}">견적 문의</a></div></div>
+      <a class="tel rv" href="tel:1599-7041">고객문의<b>1599-7041</b></a>
+    </div></section>
+    </article>`;
+  }).join('');
+
+  /* 시공 공정 : 지붕 종류 바꾸기 */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.sset button'); if (!b) return;
+    const sec = b.closest('.proc');
+    sec.querySelectorAll('.sset button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    sec.querySelectorAll('.pgal').forEach(g => { g.hidden = g.dataset.set !== b.dataset.set; if (!g.hidden) g.querySelectorAll('.rv').forEach(r => r.classList.add('in')); });
+  });
+
+  /* 공정 · 사례 사진 줄 : 스크롤 대신 끌어서 넘기기 + 자동으로 한 칸씩 */
+  let drag = null;
+  const cards = g => [...g.children].filter(c => c.offsetParent);
+  const snap = g => { const L = cards(g), x = g.scrollLeft; let best = L[0]; L.forEach(c => { if (Math.abs(c.offsetLeft - g.firstElementChild.offsetLeft - x) < Math.abs(best.offsetLeft - g.firstElementChild.offsetLeft - x)) best = c; }); g.scrollTo({ left: best.offsetLeft - g.firstElementChild.offsetLeft, behavior: 'smooth' }); };
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.pgal, .cgal'); if (!g || e.pointerType !== 'mouse' || e.button > 0) return;
+    drag = { g, x: e.clientX, y: e.clientY, s: g.scrollLeft, moved: false, id: e.pointerId }; g.classList.add('drag');
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return; const d = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(e.clientY - drag.y) > Math.abs(d) + 4 && e.pointerType !== 'mouse') { drag.g.classList.remove('drag'); drag = null; return; }
+    if (Math.abs(d) > 4) drag.moved = true; drag.g.scrollLeft = drag.s - d;
+  });
+  const end = () => { if (!drag) return; const g = drag.g; g.classList.remove('drag'); if (drag.moved) snap(g); g._t = Date.now(); setTimeout(() => (drag = null)); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  document.addEventListener('click', e => { if (drag && drag.moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('dragstart', e => { if (e.target.closest('.pgal, .cgal')) e.preventDefault(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('shot')) setInterval(() => {
+    document.querySelectorAll('.part:not([hidden]) .cgal, .part:not([hidden]) .pgal:not([hidden])').forEach(g => {
+      if (g.matches(':hover') || (drag && drag.g === g) || Date.now() - (g._t || 0) < 6000) return;
+      const r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const L = cards(g); if (L.length < 2) return;
+      const max = g.scrollWidth - g.clientWidth; if (max < 4) return;
+      const step = L[1].offsetLeft - L[0].offsetLeft;
+      g.scrollTo({ left: g.scrollLeft >= max - 4 ? 0 : Math.min(max, g.scrollLeft + step), behavior: 'smooth' });
+    });
+  }, 3200);
+
+  /* 시험 결과 숫자 : 화면에 들어오면 0부터 올라감 */
+  const cio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cio.unobserve(en.target);
+    const b = en.target, to = parseFloat(b.dataset.n), dec = (b.dataset.n.split('.')[1] || '').length, t0 = performance.now(), dur = 1400;
+    const tick = now => { const k = Math.min(1, (now - t0) / dur), v = to * (1 - Math.pow(1 - k, 3)); b.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(tick); else b.textContent = b.dataset.n; };
+    b.textContent = (0).toFixed(dec); requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  if (!document.documentElement.classList.contains('shot')) document.querySelectorAll('.tb .cnt').forEach(b => cio.observe(b));
+
+  /* 섹션 배경 : 문제부터 회색 · 흰색 번갈아 */
+  document.querySelectorAll('.part').forEach(pt => [...pt.querySelectorAll(':scope > .sec')].forEach((sec, i) => sec.classList.toggle('g', i % 2 === 0)));
+
+  /* 현장 영상 : 목록을 누르면 큰 화면이 바뀜 */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.vlist button'); if (!b) return;
+    const box = b.closest('.vbox'), m = box.querySelector('.vmain'), img = m.querySelector('img');
+    box.querySelectorAll('.vlist button').forEach(x => x.classList.toggle('on', x === b));
+    m.dataset.yt = b.dataset.v; m.dataset.title = b.dataset.title;
+    img.onerror = function () { this.onerror = null; this.src = 'https://img.youtube.com/vi/' + b.dataset.v + '/hqdefault.jpg'; };
+    img.src = 'https://img.youtube.com/vi/' + b.dataset.v + '/maxresdefault.jpg';
+    m.querySelector('.cap b').textContent = b.dataset.title;
+    m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');
+  });
+
+  /* 시공 전 · 후 손잡이 */
+  document.addEventListener('input', e => { if (e.target.matches('.ba input')) { const b = e.target.closest('.ba'); b.classList.add('used'); b.style.setProperty('--p', e.target.value + '%'); } });
+
+  /* 부위 바꾸기 (주소 #roof 같은 것과 연결) */
+  const tabs = [...document.querySelectorAll('#partTabs a')], panels = [...document.querySelectorAll('.part')];
+  const bar = document.querySelector('.parts');
+  const show = (k, scroll) => {
+    if (!T.some(t => t.key === k)) k = 'roof';
+    tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    panels.forEach(p => (p.hidden = p.dataset.part !== k));
+    document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | ㈜펜테크`;
+    if (scroll) scrollTo({ top: bar.offsetTop - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd')) + 1, behavior: 'smooth' });
+  };
+  tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.k); show(a.dataset.k, true); }));
+  addEventListener('hashchange', () => show(location.hash.slice(1), true));
+  show(location.hash.slice(1), !!location.hash);
+  if (location.hash) history.scrollRestoration = 'manual';
+})();
+</script>
+</body>
+</html>

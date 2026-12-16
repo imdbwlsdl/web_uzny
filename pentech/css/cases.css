@@ -1,0 +1,68 @@
+/* ===== 시공사례 ===== */
+
+/* 추천 아파트 현장 */
+.feat { padding: clamp(80px, 9vw, 120px) 0; }
+.fgrid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px; margin-top: 50px; align-items: start; }
+.big .bv { position: relative; display: block; width: 100%; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: #000; }
+.big .bv img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: transform .8s var(--ease), opacity .3s; animation: fadeIn .5s; }
+.big .bv:hover img { transform: scale(1.03); opacity: 1; }
+.big .play { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(255,255,255,.96) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230C0962'/%3E%3C/svg%3E") 55% 50%/36px no-repeat; transition: transform .3s var(--ease); }
+.big .play::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); animation: ring 2s infinite; }
+@keyframes ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; } }
+.big .bv:hover .play { transform: scale(1.08); }
+.big .cap { margin-top: 20px; }
+.big .tag { font-size: 16px; font-weight: 700; color: var(--navy); }
+.big h3 { font-size: 26px; color: var(--ink); margin-top: 6px; line-height: 1.4; }
+.flist { display: grid; gap: 10px; }
+.flist button { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; width: 100%; text-align: left; padding: 10px; border-radius: 16px; border: 1px solid transparent; transition: background .25s, border-color .25s; }
+.flist button:hover { background: var(--bg2); }
+.flist li.on button { background: var(--navy-soft); border-color: var(--navy); }
+.flist img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+.flist span { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.flist small { display: block; font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+
+/* 공법별 영상 */
+.ctabs { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 44px 0 36px; border-bottom: 1px solid var(--line); }
+.ctabs button { position: relative; padding: 0 0 18px; font-size: 20px; font-weight: 700; color: var(--mute); transition: color .25s; }
+.ctabs button small { margin-left: 6px; font-size: 16px; font-weight: 600; }
+.ctabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ink); transform: scaleX(0); transition: transform .35s var(--ease); }
+.ctabs button:hover { color: var(--ink); }
+.ctabs button.on { color: var(--ink); }
+.ctabs button.on small { color: var(--navy); }
+.ctabs button.on::after { transform: scaleX(1); }
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.vgrid .it.pop { animation: pop .5s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(18px); } }
+.morebox { text-align: center; margin-top: 52px; }
+.vmore { height: 56px; padding: 0 34px; border-radius: 999px; border: 1px solid var(--ink); font-size: 18px; font-weight: 700; color: var(--ink); background: #fff; transition: background .25s, color .25s; }
+.vmore:hover { background: var(--ink); color: #fff; }
+
+/* 채널 */
+.chan { background: var(--dark); color: #fff; padding: clamp(90px, 10vw, 130px) 0; }
+.chan .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.chan p { color: rgba(255,255,255,.7); margin-top: 20px; font-size: 18px; }
+.chan .links { display: grid; gap: 12px; }
+.chan .links a { display: flex; justify-content: space-between; align-items: center; padding: 26px 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); transition: background .3s, border-color .3s, transform .3s var(--ease); }
+.chan .links a:hover { background: rgba(255,255,255,.07); border-color: #fff; transform: translateX(6px); }
+.chan .links a:last-child { background: #fff; color: var(--navy); }
+.chan .links b { font-size: 21px; }
+.chan .links span { font-size: 18px; opacity: .75; }
+
+@media (max-width: 1080px) {
+  .fgrid, .chan .wrap { grid-template-columns: 1fr; gap: 30px; }
+  .vgrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .ctabs { flex-wrap: nowrap; overflow-x: auto; gap: 26px; margin: 32px -24px 28px; padding: 0 24px; scrollbar-width: none; }
+  .ctabs button { white-space: nowrap; font-size: 18px; }
+  .flist button { grid-template-columns: 120px 1fr; }
+  .big h3 { font-size: 21px; }
+  .big .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; background-size: 28px; }
+  .vgrid { grid-template-columns: 1fr; }
+  .chan .links a { padding: 22px; }
+}
+/* v7 : 푸터(검정)와 구분되게 남색 + 현장 사진 */
+.chan { position: relative; isolation: isolate; background: var(--navy); overflow: hidden; }
+.chan::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(../img/tech/roof_c3.webp) center / cover no-repeat; opacity: .22; }
+.chan::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,9,98,.96) 0%, rgba(12,9,98,.82) 60%, rgba(12,9,98,.7) 100%); }
