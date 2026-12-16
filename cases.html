@@ -6,7 +6,7 @@
 <title>시공사례 | ㈜펜테크</title>
 <meta name="description" content="옥상남TV 현장 영상으로 보는 ㈜펜테크 지붕 · 외벽 · 바닥 · 폴리우레아 시공사례">
 <link rel="stylesheet" href="css/style.css?v=y10">
-<link rel="stylesheet" href="css/cases.css?v=c3">
+<link rel="stylesheet" href="css/cases.css?v=c4">
 </head>
 <body data-page="cases">
 <div id="site-top"></div>
@@ -16,7 +16,7 @@
   <header class="phead"><div class="wrap">
     <p class="lbl rv">시공사례</p>
     <h1 class="rv d1">말보다 현장으로<br><em>보여드립니다.</em></h1>
-    <p class="lead rv d2">옥상남TV에 올린 실제 현장 영상을 공법별로 모았습니다. 시공 전 · 후, 입주민 인터뷰, 드론 영상까지 직접 확인해 보세요.</p>
+    <p class="lead rv d2">옥상남TV에 올린 실제 현장 영상을 공법별로 모았습니다.<br>시공 전 · 후, 입주민 인터뷰, 드론 영상까지 직접 확인해 보세요.</p>
   </div></header>
   <nav class="ptabs" data-spy-nav aria-label="시공사례 바로 가기"><div class="wrap">
     <a href="#feat" class="on">대표 현장</a><a href="#all">공법별 영상</a><a href="#chan">옥상남TV</a>
@@ -36,9 +36,9 @@
   <section class="sec g all" id="all"><div class="wrap">
     <span class="eb rv">공법별 영상</span>
     <h2 class="tt rv d1">공법을 고르면<br><em>그 현장만 보여드립니다</em></h2>
-    <div class="ctabs rv d2" id="cats" role="tablist"></div>
+    <div class="pills rv d2" id="cats" role="tablist"></div>
     <div class="vgrid" id="grid"></div>
-    <div class="morebox"><button type="button" class="vmore" id="more"></button></div>
+    <div class="morebox"><button type="button" class="fmore" id="more"></button></div>
   </div></section>
 
   <!-- 채널 -->
@@ -82,7 +82,7 @@
   const FIRST = 6;
   const catBox = document.getElementById('cats'), grid = document.getElementById('grid'), more = document.getElementById('more');
   let cur = 'roof', open = false;
-  catBox.innerHTML = cats.map(([k, n, c]) => `<button type="button" role="tab" data-k="${k}">${n}<small>${rest.filter(v => c.includes(v.cat)).length}</small></button>`).join('');
+  catBox.innerHTML = cats.map(([k, n, c]) => `<button type="button" role="tab" data-k="${k}">${n}</button>`).join('');
 
   const draw = () => {
     const c = cats.find(x => x[0] === cur)[2];
@@ -90,7 +90,7 @@
     const show = open ? vs : vs.slice(0, FIRST);
     grid.innerHTML = show.map((v, i) => `<div class="it pop" style="animation-delay:${Math.min(i, 8) * 45}ms">${PT.vcard(v)}</div>`).join('');
     more.parentElement.hidden = vs.length <= FIRST;
-    more.innerHTML = open ? '접기' : `영상 ${vs.length - FIRST}개 더 보기`;
+    more.innerHTML = open ? '접기' : '영상 더보기';
     catBox.querySelectorAll('button').forEach(b => { const on = b.dataset.k === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   };
   catBox.addEventListener('click', e => {

@@ -399,3 +399,22 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 /* 에어레카 구역 아래 빈 공간 줄이기 */
 .aireka { padding: clamp(80px, 9vw, 120px) 0 clamp(70px, 7vw, 96px); }
 .p50 { margin-top: 56px; padding: 36px 44px; }
+
+/* v12 : 618% 카드 — 세로 막대그래프 (오른쪽) */
+.nc.big .n, .nc.big .l, .nc.big .d { max-width: calc(100% - 230px); }
+.nc.big .d { margin-top: 12px; }
+.vbars { position: absolute; right: 40px; top: 34px; bottom: 34px; width: 200px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: end; }
+.vb { height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+.vb .tr { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 36px; }
+.vb i { position: relative; display: block; height: 0; border-radius: 12px 12px 4px 4px; background: rgba(255,255,255,.28); transition: height 1.4s var(--ease) .3s; }
+.vb.me i { background: #fff; }
+.nc.in .vb i, html.shot .vb i { height: var(--h); }
+.vb em { position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 8px; font-style: normal; font-size: 20px; font-weight: 800; color: #fff; }
+.vb span { margin-top: 12px; font-size: 16px; font-weight: 700; color: rgba(255,255,255,.8); line-height: 1.35; min-height: 44px; }
+.vb span small { font-size: 16px; font-weight: 500; opacity: .75; }
+@media (max-width: 720px) {
+  .nc.big .n, .nc.big .l, .nc.big .d { max-width: none; }
+  .vbars { position: static; width: 100%; height: 220px; margin-top: 24px; }
+}
+.vbars { width: 176px; gap: 18px; }
+.nc.big .n, .nc.big .l, .nc.big .d { max-width: calc(100% - 210px); }

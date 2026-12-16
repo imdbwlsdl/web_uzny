@@ -6,7 +6,7 @@
 <title>기술 · 공법 | ㈜펜테크</title>
 <meta name="description" content="루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 · 에어레카 — ㈜펜테크 특허 기술과 시공 공정">
 <link rel="stylesheet" href="css/style.css?v=y10">
-<link rel="stylesheet" href="css/tech.css?v=y11">
+<link rel="stylesheet" href="css/tech.css?v=y12">
 </head>
 <body data-page="tech">
 <div id="site-top"></div>
@@ -27,7 +27,7 @@
 <div id="site-foot"></div>
 <script src="js/main.js?v=y10"></script>
 <script src="js/videos.js"></script>
-<script src="js/tech-data.js?v=t5"></script>
+<script src="js/tech-data.js?v=t6"></script>
 <script>
 (() => {
   const T = window.PT_TECH;
@@ -221,22 +221,20 @@
   /* 부위 바꾸기 (주소 #roof 같은 것과 연결) */
   const tabs = [...document.querySelectorAll('#partTabs a')], panels = [...document.querySelectorAll('.part')];
   const bar = document.querySelector('.parts');
-  const head = document.querySelector('.phead');
-  const target = () => head.offsetTop + head.offsetHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd'));
   if (location.hash) history.scrollRestoration = 'manual';
   const show = (k, scroll) => {
     if (!T.some(t => t.key === k)) k = 'roof';
-    tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2 }); } });
     panels.forEach(p => (p.hidden = p.dataset.part !== k));
     document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | ㈜펜테크`;
-    /* 탭 줄이 원래 있던 자리(페이지 머리 바로 아래)까지 내려서, 탭 줄이 항상 화면 위에 딱 붙게 → 어느 탭이든 글 위치가 같음 */
-    if (scroll) scrollTo({ top: target(), behavior: scroll === 'now' ? 'instant' : 'smooth' });
+    /* 공법을 바꾸면 페이지 맨 위에서 다시 시작 → 어느 탭이든 같은 화면에서 시작 */
+    if (scroll) scrollTo({ top: 0, behavior: scroll === 'now' ? 'instant' : 'smooth' });
   };
-  tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.k); show(a.dataset.k, true); }));
+  tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (e.detail) a.blur(); /* 마우스로 누르면 네모 테두리 없음 */ history.replaceState(null, '', '#' + a.dataset.k); show(a.dataset.k, true); }));
   addEventListener('hashchange', () => show(location.hash.slice(1), true));
   show(location.hash.slice(1), location.hash ? 'now' : false);
-  /* 사진·글꼴이 다 들어온 뒤 한 번 더 맞춤 (브라우저가 예전 스크롤 위치로 되돌리는 것 방지) */
-  if (location.hash) addEventListener('load', () => setTimeout(() => scrollTo({ top: target(), behavior: 'instant' }), 50));
+  /* 브라우저가 예전 스크롤 위치로 되돌리는 것 방지 */
+  if (location.hash) addEventListener('load', () => setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 50));
 })();
 </script>
 </body>
