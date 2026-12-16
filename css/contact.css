@@ -242,3 +242,7 @@
 /* v8 : 검색창을 "자주 묻는 질문" 제목 아래선에 맞춤 */
 .faq .fhead { align-items: flex-end; }
 .faq .fhead .search { margin-bottom: 6px; }
+
+/* v10 : 시공 부위 여러 개 선택 */
+.where legend .multi { margin-left: 10px; font-size: 16px; font-weight: 500; color: var(--sub); }
+.where .err { display: block; }

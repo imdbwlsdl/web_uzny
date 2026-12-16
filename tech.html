@@ -6,7 +6,7 @@
 <title>기술 · 공법 | ㈜펜테크</title>
 <meta name="description" content="루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 · 에어레카 — ㈜펜테크 특허 기술과 시공 공정">
 <link rel="stylesheet" href="css/style.css?v=y10">
-<link rel="stylesheet" href="css/tech.css?v=y12">
+<link rel="stylesheet" href="css/tech.css?v=y13">
 </head>
 <body data-page="tech">
 <div id="site-top"></div>
@@ -102,7 +102,7 @@
       <span class="eb rv">시공 공정</span><h3 class="tt rv d1">시공 공정<br><em>${t.steps.length}단계</em></h3>${t.stepNote ? `<p class="body rv d2">${t.stepNote}</p>` : ''}
       ${t.stepImgs ? `<div class="sbar rv">${t.stepImgs.length > 1 ? `<div class="sset" role="tablist">${t.stepImgs.map(([l], j) => `<button type="button" role="tab" data-set="${j}" class="${j ? '' : 'on'}" aria-selected="${!j}">${l}</button>`).join('')}</div>` : `<p class="sone">${t.stepImgs[0][0]} 시공 공정</p>`}</div>
         ${t.stepImgs.map(([l, imgs], j) => `<ol class="pgal n${imgs.length}" data-set="${j}" ${j ? 'hidden' : ''} tabindex="0" aria-label="${l} 시공 공정 사진, 옆으로 넘겨 보세요">${imgs.map((src, k) => `<li class="rv d${k % 3}"><div class="im"><img src="${src}" alt="${l} ${t.stepCap[k][0]} 공정: ${t.stepCap[k][1]}" loading="lazy"><em>${t.stepCap[k][0]}</em></div><b>${t.stepCap[k][1]}</b></li>`).join('')}</ol>`).join('')}
-        <p class="src rv">사진: pentech.kr 시공 공정</p>`
+`
       : `<ol class="steps n${t.steps.length} rv">${t.steps.map((s, j) => `<li style="--i:${j}"><span class="sn">${String(j + 1).padStart(2, '0')}</span>${t.stepIcons ? `<i class="si" aria-hidden="true">${t.stepIcons[j]}</i>` : ''}<em>STEP ${String(j + 1).padStart(2, '0')}</em><b>${s.replace(' (', '<small>').replace(/\)$/, '</small>')}</b></li>`).join('')}</ol>
       ${t.stepPhoto ? `<div class="sphoto rv-img" style="background-image:url(${t.stepPhoto})"></div>` : ''}`}
     </div></section>
@@ -110,7 +110,7 @@
     <!-- 7. 시험 · 성능 -->
     ${t.tests || t.perf || t.timeline ? `<section class="sec perf"><div class="wrap">
       ${t.tests ? `<span class="eb rv">시험 결과</span><h3 class="tt rv d1">기준보다 높게,<br><em>시험으로 확인한 성능</em></h3>
-        <div class="tests">${[t.tests, t.tests.extra].filter(Boolean).map(tb => `<div class="tb rv"><h4>${tb.title}</h4><table><thead><tr>${(t.tests.head).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b${/^[\d.]+$/.test(r[2]) ? ` class="cnt" data-n="${r[2]}"` : ''}>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}
+        <div class="tests">${[t.tests, t.tests.extra].filter(Boolean).map(tb => `<div class="tb rv"><h4>${tb.title}</h4><table><thead><tr>${(t.tests.head).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r, ri) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b${/^[\d.]+$/.test(r[2]) ? ` class="cnt" data-n="${r[2]}"` : ` class="ok" style="--r:${ri}"`}>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>` : ''}
       ${t.perf ? `<span class="eb rv">성능</span><h3 class="tt rv d1">주요 성능 지표</h3><ul class="plist">${t.perf.map((p, j) => `<li class="rv d${j}">${p.includes(' — ') ? `<b>${p.split(' — ')[0]}</b><span>${p.split(' — ')[1]}</span>` : `<b>${p}</b>`}</li>`).join('')}</ul>` : ''}
       ${t.timeline ? `<span class="eb rv">걸어온 길</span><h3 class="tt rv d1">에어레카가<br><em>걸어온 길</em></h3><ol class="tline">${t.timeline.map(([d, x], j) => `<li class="rv d${j}"><b>${d}</b><span>${x}</span></li>`).join('')}</ol>` : ''}
       ${t.p50 ? `<div class="p50 rv"><div><span class="badge">NEW</span><h4>에어레카 프로젝트 50</h4><p>2027년 외벽 균열 보수 · 재도장 계획이 있는 단지가 신청하면, 50개 단지를 선정해 에어레카 1차 서비스를 무료로 제공합니다.</p><small>2026.11.19 에어레카 출범식 발표 · 옥상남TV 영상 기준</small></div><div class="b"><a class="btn w" href="contact.html?type=p50">프로젝트 50 문의 →</a><button class="more w" type="button" data-yt="b615Dmhrm4k" data-title="AI시대 재도장 건물 유지 보수 시장 판 바꾼다">출범식 영상 보기</button></div></div>` : ''}
@@ -199,6 +199,9 @@
     b.textContent = (0).toFixed(dec); requestAnimationFrame(tick);
   }), { threshold: .6 });
   if (!document.documentElement.classList.contains('shot')) document.querySelectorAll('.tb .cnt').forEach(b => cio.observe(b));
+  /* 글자 결과(이상 없음 · R8)는 표가 보이면 한 줄씩 차례로 나타남 */
+  const tio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('go'); tio.unobserve(en.target); } }), { threshold: .3 });
+  document.querySelectorAll('.tb').forEach(tb => { if (tb.querySelector('.ok')) tio.observe(tb); });
 
   /* 섹션 배경 : 문제부터 회색 · 흰색 번갈아 */
   document.querySelectorAll('.part').forEach(pt => [...pt.querySelectorAll(':scope > .sec')].forEach((sec, i) => sec.classList.toggle('g', i % 2 === 0)));
@@ -221,20 +224,23 @@
   /* 부위 바꾸기 (주소 #roof 같은 것과 연결) */
   const tabs = [...document.querySelectorAll('#partTabs a')], panels = [...document.querySelectorAll('.part')];
   const bar = document.querySelector('.parts');
+  const head = document.querySelector('.phead');
+  /* 탭 줄이 화면 위(헤더 바로 아래)에 붙는 위치 = 페이지 머리 끝 */
+  const target = () => head.offsetTop + head.offsetHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd'));
   if (location.hash) history.scrollRestoration = 'manual';
   const show = (k, scroll) => {
     if (!T.some(t => t.key === k)) k = 'roof';
     tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2 }); } });
     panels.forEach(p => (p.hidden = p.dataset.part !== k));
     document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | ㈜펜테크`;
-    /* 공법을 바꾸면 페이지 맨 위에서 다시 시작 → 어느 탭이든 같은 화면에서 시작 */
-    if (scroll) scrollTo({ top: 0, behavior: scroll === 'now' ? 'instant' : 'smooth' });
+    /* 공법을 바꾸면 탭 줄이 위에 붙은 자리에서 다시 시작 → 어느 탭이든 글 위치가 같음 */
+    if (scroll) scrollTo({ top: target(), behavior: scroll === 'now' ? 'instant' : 'smooth' });
   };
   tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (e.detail) a.blur(); /* 마우스로 누르면 네모 테두리 없음 */ history.replaceState(null, '', '#' + a.dataset.k); show(a.dataset.k, true); }));
   addEventListener('hashchange', () => show(location.hash.slice(1), true));
   show(location.hash.slice(1), location.hash ? 'now' : false);
   /* 브라우저가 예전 스크롤 위치로 되돌리는 것 방지 */
-  if (location.hash) addEventListener('load', () => setTimeout(() => scrollTo({ top: 0, behavior: 'instant' }), 50));
+  if (location.hash) addEventListener('load', () => setTimeout(() => scrollTo({ top: target(), behavior: 'instant' }), 50));
 })();
 </script>
 </body>

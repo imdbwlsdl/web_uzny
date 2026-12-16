@@ -509,3 +509,10 @@
 @media (max-width: 720px) { .nw { white-space: normal; } }
 .ptabs a:focus:not(:focus-visible) { outline: none; }
 .ptabs a:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+/* v13 : 글자 결과도 애니메이션 (행마다 차례로, 체크 표시) */
+.tb td b.ok { display: inline-flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--r) * 110ms + 200ms); }
+.tb td b.ok::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); transition-delay: inherit; }
+.tb.go td b.ok, html.shot .tb td b.ok { opacity: 1; transform: none; }
+.tb.go td b.ok::before, html.shot .tb td b.ok::before { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .tb td b.ok, .tb td b.ok::before { opacity: 1; transform: none; transition: none; } }
