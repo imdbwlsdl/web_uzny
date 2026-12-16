@@ -228,13 +228,26 @@
   /* 탭 줄이 화면 위(헤더 바로 아래)에 붙는 위치 = 페이지 머리 끝 */
   const target = () => head.offsetTop + head.offsetHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd'));
   if (location.hash) history.scrollRestoration = 'manual';
+  const replay = p => {
+    if (!p || document.documentElement.classList.contains('shot')) return;
+    p.querySelectorAll('.rv, .rv-img').forEach(el => el.classList.remove('in'));
+    p.querySelectorAll('.tb.go').forEach(el => el.classList.remove('go'));
+    p.querySelectorAll('[data-count]').forEach(el => (el.textContent = el.dataset.from || 0));
+    p.querySelectorAll('.tb .cnt').forEach(b => { b.textContent = (0).toFixed((b.dataset.n.split('.')[1] || '').length); cio.observe(b); });
+    p.querySelectorAll('.tb').forEach(tb => { if (tb.querySelector('.ok')) tio.observe(tb); });
+    requestAnimationFrame(() => { PT.reveal(p); PT.count(p); });
+  };
   const show = (k, scroll) => {
     if (!T.some(t => t.key === k)) k = 'roof';
     tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2 }); } });
     panels.forEach(p => (p.hidden = p.dataset.part !== k));
     document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | ㈜펜테크`;
     /* 공법을 바꾸면 탭 줄이 위에 붙은 자리에서 다시 시작 → 어느 탭이든 글 위치가 같음 */
-    if (scroll) scrollTo({ top: target(), behavior: scroll === 'now' ? 'instant' : 'smooth' });
+    if (scroll) {
+      /* 위로 부드럽게 올라가면 지나치는 동안 새 공법의 등장 효과가 다 끝나 버림 → 바로 이동 후 효과를 처음부터 다시 */
+      scrollTo({ top: target(), behavior: 'instant' });
+      replay(panels.find(p => !p.hidden));
+    }
   };
   tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (e.detail) a.blur(); /* 마우스로 누르면 네모 테두리 없음 */ history.replaceState(null, '', '#' + a.dataset.k); show(a.dataset.k, true); }));
   addEventListener('hashchange', () => show(location.hash.slice(1), true));

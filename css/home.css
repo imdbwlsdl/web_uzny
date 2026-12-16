@@ -474,3 +474,21 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 @media (max-width: 1080px) { .mcards .mc { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 720px) { .mcards .mc { flex-basis: 84%; } .mctl button { width: 44px; height: 44px; } }
 
+
+/* v16 : 공법 구역을 한 화면에 — 화살표 · 막대를 설명 줄 오른쪽으로 올림, 카드 조금 낮게 */
+#what .hhead .mctl { position: absolute; right: 0; bottom: -6px; width: 380px; margin: 0; }
+#what .mcards { margin-top: 36px; }
+#what .mc { min-height: 420px; }
+@media (max-width: 1080px) { #what .hhead .mctl { position: static; width: auto; margin-top: 28px; } }
+#what .hhead .body { max-width: calc(100% - 420px); }
+@media (max-width: 1080px) { #what .hhead .body { max-width: none; } }
+
+/* 시공 영상 : 분류 버튼 + 영상을 연회색 판으로 묶어 무게감 (버튼은 다른 페이지처럼 흰 알약) */
+#cases [data-tabs] { margin-top: 40px; background: var(--bg2); border-radius: var(--r); padding: 0 40px 40px; }
+#cases .case-tabs { padding: 32px 0 28px; }
+#cases .case-tabs button { background: #fff; border-color: #fff; }
+#cases .case-tabs button:hover { border-color: var(--navy); }
+@media (max-width: 720px) { #cases [data-tabs] { padding: 0 18px 24px; margin-left: -6px; margin-right: -6px; } #cases .case-tabs { margin: 0 -18px; padding: 22px 18px 20px; } }
+/* 예시 그림 설명 : 그림 속 벽(네모) 왼쪽 끝에 맞춤 (viewBox 520 중 x=20) */
+.scan figcaption { padding-left: calc(100% * 20 / 520); padding-right: calc(100% * 20 / 520); }
+#what.sec { padding-top: 84px; padding-bottom: 96px; }
