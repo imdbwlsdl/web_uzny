@@ -432,3 +432,22 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 @media (max-width: 1080px) { #trust .ncards { grid-template-columns: 1fr 1fr; grid-template-rows: none; } #trust .nc.big { grid-column: span 2; grid-row: auto; min-height: 420px; } }
 @media (max-width: 720px) { #trust .ncards { grid-template-columns: 1fr; } #trust .nc.big { grid-column: auto; } }
 .bars.sm .bar { grid-template-columns: 100px 1fr; }
+
+/* v14 */
+/* 우레탄 (3~5년) 괄호는 작게 */
+.bars.sm .bar span small { font-size: 13px; color: var(--mute); }
+/* 연도 동그라미 작게 */
+.yline li::before { top: -5px; width: 8px; height: 8px; border-width: 2px; }
+/* 기술 · 공법 : 설명을 제목 아래로 (다른 구역과 같게) */
+#what .hhead { display: block; }
+#what .hhead .body { margin-top: 16px; max-width: none; }
+/* AI 외벽 진단 : 숫자 구역과 같은 크기 */
+#aireka .tt { font-size: clamp(30px, 2.6vw, 40px); margin-top: 10px; }
+#aireka .steps { margin-top: 34px; gap: 10px; }
+#aireka .steps button { padding: 20px 24px; gap: 18px; }
+#aireka .steps strong { font-size: 20px; }
+#aireka .steps b { padding-top: 1px; }
+.p50 h3 { font-size: 24px; }
+/* 마무리 문의 : 다른 페이지 문의 칸과 같은 크기 */
+.hcta .wrap { padding: 100px 0; }
+@media (max-width: 720px) { .hcta .wrap { padding: 70px 0; } }
