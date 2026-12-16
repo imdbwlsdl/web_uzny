@@ -451,3 +451,26 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 /* 마무리 문의 : 다른 페이지 문의 칸과 같은 크기 */
 .hcta .wrap { padding: 100px 0; }
 @media (max-width: 720px) { .hcta .wrap { padding: 70px 0; } }
+
+/* v15 : 시공 영상 분류 버튼 — 다른 페이지(시공사례 · 자주 묻는 질문)와 같은 모양 (흰 배경이라 연회색 알약) */
+.case-tabs { padding: 40px 0 34px; }
+.case-tabs button { height: 46px; padding: 0 26px; background: var(--bg2); border-color: var(--bg2); color: var(--sub); }
+.case-tabs button:hover { border-color: var(--navy); }
+
+/* 공법 카드 : 가로 슬라이드 */
+#what .hhead { position: relative; }
+.mctl { display: flex; align-items: center; gap: 10px; margin-top: 40px; }
+.mbar { position: relative; flex: 1; height: 3px; margin-right: 18px; background: rgba(12,9,98,.12); border-radius: 3px; overflow: hidden; }
+.mbar i { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--navy); border-radius: 3px; transition: left .2s linear; }
+.mctl button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #cfd2dc; background: #fff; color: var(--navy); font-size: 20px; font-weight: 700; transition: .25s; }
+.mctl button:hover:not(:disabled) { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mctl button:disabled { opacity: .35; cursor: default; }
+.mcards { display: flex; grid-template-columns: none; gap: 18px; margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; padding-bottom: 4px; }
+.mcards::-webkit-scrollbar { display: none; }
+.mcards.drag { cursor: grabbing; scroll-snap-type: none; }
+.mcards.drag .mc { pointer-events: none; }
+.mcards .mc { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+.mcards:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+@media (max-width: 1080px) { .mcards .mc { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 720px) { .mcards .mc { flex-basis: 84%; } .mctl button { width: 44px; height: 44px; } }
+

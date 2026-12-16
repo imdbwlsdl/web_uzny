@@ -6,7 +6,7 @@
 <title>㈜펜테크 | 경험에 데이터를 더하다</title>
 <meta name="description" content="2007년부터 지붕·외벽·바닥 방수를 시공하고, 드론과 AI로 외벽 균열을 진단하는 건설보수 전문기업 ㈜펜테크">
 <link rel="stylesheet" href="css/style.css?v=y10">
-<link rel="stylesheet" href="css/home.css?v=h10">
+<link rel="stylesheet" href="css/home.css?v=h12">
 </head>
 <body data-page="home">
 <div id="site-top"></div>
@@ -89,7 +89,9 @@
         <h2 class="tt rv d1">옥상만이 아닙니다.<br><em>건물 전체를 고칩니다.</em></h2></div>
       <p class="body rv d2">지붕부터 외벽, 지하주차장, 단지 앞 도로까지. 부위마다 하자 원인이 달라 공법도 다릅니다.</p>
     </div>
-    <div class="mcards" id="mcards"></div>
+    <div class="mctl rv d2"><div class="mbar"><i id="mbar"></i></div>
+      <button type="button" class="mprev" aria-label="이전 공법" disabled>←</button><button type="button" class="mnext" aria-label="다음 공법">→</button></div>
+    <div class="mcards rv d2" id="mcards" tabindex="0" aria-label="공법 카드, 옆으로 넘겨 보세요"></div>
   </div></section>
 
   <!-- 4. 시공 영상 -->
@@ -184,13 +186,34 @@
   const plain = h => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
   document.getElementById('mcards').innerHTML = PT_TECH.map((t, i) => {
     const [n, u, l] = t.big[0];
-    return `<a class="mc rv d${i % 3}" href="tech.html#${t.key}">
+    return `<a class="mc" href="tech.html#${t.key}">
       <i class="bgi" style="background-image:url(${t.img})" aria-hidden="true"></i>
       <span class="top"><em>${String(i + 1).padStart(2, '0')}</em><span class="ar">${t.area}</span></span>
       <span class="bot"><small>${t.en}</small><b class="nm">${t.name}</b><span class="hd2">${plain(t.head)}</span>
         <span class="kpi"><b>${n}<small>${u}</small></b><span>${l}</span></span>
         <span class="more">자세히 보기 <i>→</i></span></span></a>`;
   }).join('');
+
+  /* 가로 슬라이드 : 화살표 · 끌기 · 진행 막대 */
+  const box = document.getElementById('mcards'), bar = document.getElementById('mbar');
+  const prev = document.querySelector('.mprev'), next = document.querySelector('.mnext');
+  const step = () => box.querySelector('.mc').offsetWidth + 18;
+  const sync = () => {
+    const max = box.scrollWidth - box.clientWidth;
+    bar.style.width = (box.clientWidth / box.scrollWidth * 100) + '%';
+    bar.style.left = (max ? box.scrollLeft / box.scrollWidth * 100 : 0) + '%';
+    prev.disabled = box.scrollLeft < 4; next.disabled = box.scrollLeft > max - 4;
+  };
+  prev.addEventListener('click', () => box.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => box.scrollBy({ left: step(), behavior: 'smooth' }));
+  box.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  /* 마우스로 끌어서 넘기기 (끌었을 때는 카드 클릭 막음) */
+  let x0 = 0, l0 = 0, down = false, moved = false;
+  box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; l0 = box.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; box.classList.add('drag'); } box.scrollLeft = l0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; box.classList.remove('drag'); });
+  box.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  box.addEventListener('dragstart', e => e.preventDefault());
 })();
 
 
