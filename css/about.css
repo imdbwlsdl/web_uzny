@@ -227,3 +227,14 @@
 /* v7 : 종류 글씨와 제목이 잘리지 않게 */
 .ci .k { margin: 0 0 10px; line-height: 1.4; }
 .ci .t { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+/* v10 : CEO 인사말 — 글을 오른쪽 사진 높이에 맞춰 위(제목)~아래(서명)로 펼침 */
+@media (min-width: 1081px) {
+  .ceo { align-items: stretch; }
+  .ceo > div:first-child { display: flex; flex-direction: column; padding: 6px 0 4px; }
+  .ceo .msg { margin-top: 40px; }
+  .ceo .msg p + p { margin-top: 22px; }
+  .ceo .sign { margin-top: auto; padding-top: 32px; }
+}
+/* 특허 · 인증 : 좌우로만 넘김 (상하 스크롤 없앰) */
+.certs { overflow-y: hidden; }

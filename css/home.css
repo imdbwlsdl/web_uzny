@@ -492,3 +492,11 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 /* 예시 그림 설명 : 그림 속 벽(네모) 왼쪽 끝에 맞춤 (viewBox 520 중 x=20) */
 .scan figcaption { padding-left: calc(100% * 20 / 520); padding-right: calc(100% * 20 / 520); }
 #what.sec { padding-top: 84px; padding-bottom: 96px; }
+
+/* v17 : 시공 영상 판 — 버튼 테두리 없음, 영상 뒤 흰 배경 없음, 전체 보기 버튼을 판 안에 */
+#cases .case-tabs button, #cases .case-tabs button:hover { border: 0; }
+#cases .case-tabs button:hover:not(.on) { color: var(--navy); }
+#cases .case { background: transparent; }
+#cases .allbox { display: flex; justify-content: center; margin-top: 36px; }
+#cases .allbox .fmore { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 999px; background: #fff; font-size: 18px; font-weight: 700; color: var(--ink); transition: background .25s, color .25s; }
+#cases .allbox .fmore:hover { background: var(--navy); color: #fff; }

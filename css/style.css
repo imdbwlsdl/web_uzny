@@ -338,3 +338,15 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
 .topbar .wrap { gap: 28px; }
 .topbar b { padding-right: 28px; border-right: 1px solid rgba(255,255,255,.3); line-height: 1; }
 @media (max-width: 720px) { .topbar .wrap { gap: 4px 12px; } .topbar b { padding-right: 0; border-right: 0; } }
+
+/* v11 : 상단 메뉴 하위 펼침 */
+.gnb .gi { position: relative; }
+.gnb .gi > a { display: block; }
+.gnb .sub { position: absolute; left: 50%; top: 100%; padding-top: 18px; transform: translate(-50%, 8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s var(--ease), visibility .25s; z-index: 60; }
+.gnb .gi:hover .sub, .gnb .gi:focus-within .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.gnb .sub ul { list-style: none; margin: 0; padding: 10px; min-width: 190px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 44px rgba(12,9,98,.12); }
+.gnb .sub a { display: block; padding: 11px 16px; border-radius: 10px; font-size: 18px; font-weight: 600; color: var(--sub); white-space: nowrap; }
+.gnb .sub a::after { display: none; }
+.gnb .sub a:hover, .gnb .sub a:focus-visible { background: var(--bg2); color: var(--navy); }
+/* 페이지 머리 오른쪽 경로 글씨 작게 */
+.crumb { font-size: 16px; gap: 10px; top: 6px; }

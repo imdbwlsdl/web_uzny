@@ -11,6 +11,15 @@
     ['cases', 'cases.html', '시공사례'],
     ['contact', 'contact.html', '문의하기'],
   ];
+  /* 상단 메뉴에 올리면 펼쳐지는 하위 메뉴 */
+  const subs = {
+    about: [['#overview', '개요'], ['#ceo', 'CEO 인사말'], ['#history', '연혁'], ['#vision', '비전'], ['#esg', 'ESG 경영'], ['#cert', '특허 · 인증']],
+    tech: [['#roof', '루프가드'], ['#wall', '월터가드'], ['#floor', '펜터가드'], ['#road', '로드가드'], ['#poly', '폴리우레아'], ['#aireka', '에어레카']],
+    cases: [['#feat', '대표 현장'], ['#all', '공법별 영상'], ['#chan', '옥상남TV']],
+    contact: [['#ask', '문의하기'], ['#faq', '자주 묻는 질문']],
+  };
+  const gnav = menu.map(([k, href, label]) => `<div class="gi"><a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>
+    <div class="sub"><ul>${subs[k].map(([h, t]) => `<li><a href="${href}${h}">${t}</a></li>`).join('')}</ul></div></div>`).join('');
   const nav = menu.map(([k, href, label]) => `<a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
 
   /* ---------- 상단 띠 · 헤더 ---------- */
@@ -25,7 +34,7 @@
     </div>
     <header class="hd" id="hd"><div class="wrap">
       <a class="logo" href="index.html" aria-label="㈜펜테크 홈"><img src="img/logo.webp" alt="㈜펜테크 Paint Technology"></a>
-      <nav class="gnb" aria-label="주 메뉴">${nav}</nav>
+      <nav class="gnb" aria-label="주 메뉴">${gnav}</nav>
       <div class="call"><div class="lang" role="group" aria-label="언어"><a class="on" href="#" aria-current="true" lang="ko">KOR</a><i aria-hidden="true">|</i><button type="button" class="en" lang="en" aria-describedby="enTip">ENG</button><span class="tip" id="enTip" role="status">영문 페이지는 준비 중입니다.</span></div>
         <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button></div>
     </div></header>
@@ -132,15 +141,21 @@
       setTimeout(measure, 1500);
       new ResizeObserver(() => measure()).observe(document.body);
       /* 탭을 누르면 구역 제목이 탭 바로 아래(70px)에 오게 */
-      links.forEach((a, j) => a.addEventListener('click', e => {
-        const sec = secs[j]; if (!sec) return;
-        e.preventDefault();
+      const goTo = (sec, how) => {
         const head = sec.querySelector('.eb, .tt, h2') || sec;
         let y = 0; for (let el = head; el; el = el.offsetParent) y += el.offsetTop; /* 등장 효과로 움직인 거리는 빼고 */
         y = y - nav.getBoundingClientRect().height - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd')) - 70;
-        scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        scrollTo({ top: Math.max(0, y), behavior: how });
+      };
+      links.forEach((a, j) => a.addEventListener('click', e => {
+        const sec = secs[j]; if (!sec) return;
+        e.preventDefault(); goTo(sec, 'smooth');
         history.replaceState(null, '', a.getAttribute('href'));
       }));
+      /* 상단 하위 메뉴(about.html#ceo 등)로 들어오거나 같은 페이지에서 고르면 탭을 누른 것과 같은 자리로 */
+      const byHash = how => { const sec = secs.find(s => '#' + s.id === location.hash); if (sec) goTo(sec, how); };
+      if (location.hash) { history.scrollRestoration = 'manual'; addEventListener('load', () => setTimeout(() => byHash('instant'), 30)); }
+      addEventListener('hashchange', () => byHash('smooth'));
     }
   });
 
