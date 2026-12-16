@@ -333,3 +333,8 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
 .lang .tip { position: absolute; right: 0; top: calc(100% + 8px); white-space: nowrap; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; padding: 8px 14px; border-radius: 10px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: .2s; }
 .lang.tip-on .tip { opacity: 1; visibility: visible; transform: none; }
 @media (max-width: 720px) { .hd .logo img { height: 27px; } .lang { font-size: 16px; gap: 6px; } }
+
+/* v10 : 상단 띠 간격 */
+.topbar .wrap { gap: 28px; }
+.topbar b { padding-right: 28px; border-right: 1px solid rgba(255,255,255,.3); line-height: 1; }
+@media (max-width: 720px) { .topbar .wrap { gap: 4px 12px; } .topbar b { padding-right: 0; border-right: 0; } }

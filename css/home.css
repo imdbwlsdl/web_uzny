@@ -342,3 +342,60 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 .hcta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,9,98,.92) 0%, rgba(12,9,98,.6) 100%); }
 .hcta .body { color: rgba(255,255,255,.8); }
 .hcta .wrap { padding: clamp(110px, 12vw, 160px) 0; }
+
+/* v10 : 영상 구역 왼쪽 맞춤 · 숫자 카드를 한 화면에 */
+.case { padding: 0; border-radius: 0; }
+#trust { padding-top: 90px; padding-bottom: 90px; }
+#trust .ncards { margin-top: 36px; gap: 14px; }
+#trust .tt { font-size: clamp(32px, 3vw, 46px); }
+.nc { min-height: 0; padding: 24px 26px; }
+.nc .n { padding-top: 18px; }
+.nc .n b { font-size: clamp(46px, 4vw, 62px); }
+.nc .n small, .nc .n .pre { font-size: clamp(20px, 1.6vw, 24px); }
+.nc .l { margin-top: 8px; }
+.nc.big { padding: 34px 38px; }
+.nc.big .n { padding-top: 20px; }
+.nc.big .n b { font-size: clamp(84px, 7.4vw, 124px); }
+.nc.big .n small { font-size: clamp(30px, 2.6vw, 42px); }
+.nc.big .l { font-size: 20px; }
+.nc.big .d { margin-top: 14px; }
+.nc.big .go { margin-top: 18px; }
+.bars { margin-top: 20px; gap: 10px; }
+.bars.sm { margin-top: 14px; }
+.yline { margin-top: 16px; }
+/* 한 화면(900px 높이)에 숫자 구역이 다 들어오게 */
+#trust { padding-top: 64px; padding-bottom: 64px; }
+#trust .tt { font-size: clamp(30px, 2.6vw, 40px); margin-top: 10px; }
+#trust .ncards { margin-top: 28px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.nc { padding: 22px 24px; }
+.nc .n { padding-top: 10px; }
+.nc .n b { font-size: clamp(42px, 3.4vw, 54px); }
+.nc .l { font-size: 17px; margin-top: 6px; }
+.nc.big { padding: 30px 36px; }
+.nc.big .n b { font-size: clamp(80px, 6.6vw, 112px); }
+.bars.sm { margin-top: 12px; gap: 6px; }
+.bars.sm .bar i { height: 8px; }
+.yline { margin-top: 14px; }
+.yline li { padding-top: 12px; }
+@media (max-width: 1080px) { #trust .ncards { grid-template-rows: none; } }
+
+/* v11 : 숫자 카드 글 정리 — 작은 카드는 숫자 위치를 위쪽으로 통일, 보조 정보는 아래로 */
+.nc .cat { font-size: 16px; }
+.nc:not(.big) .n { margin-top: 14px; padding-top: 0; }
+.nc:not(.big) .n b, .nc:not(.big) .n .pre { font-size: clamp(42px, 3.2vw, 50px); }
+.nc:not(.big) .n .pre { font-weight: 800; letter-spacing: -.04em; }
+.nc:not(.big) .n small { font-size: 20px; }
+.nc:not(.big) .l { font-size: 18px; font-weight: 700; margin-top: 8px; }
+.nc:not(.big) .yline, .nc:not(.big) .bars.sm { margin-top: auto; }
+.nc .yline li { font-size: 16px; }
+.nc .yline b { font-size: 18px; }
+.bars.sm .bar { font-size: 16px; }
+.nc.ph::after { background: linear-gradient(180deg, rgba(10,9,70,.78) 0%, rgba(10,9,70,.5) 55%, rgba(10,9,70,.85) 100%); }
+.nc.big .cat { font-size: 16px; }
+.nc.big .l { font-size: 20px; font-weight: 700; }
+.nc.big .d { font-size: 18px; }
+.bar { font-size: 18px; }
+.bar em { font-size: 18px; }
+/* 에어레카 구역 아래 빈 공간 줄이기 */
+.aireka { padding: clamp(80px, 9vw, 120px) 0 clamp(70px, 7vw, 96px); }
+.p50 { margin-top: 56px; padding: 36px 44px; }

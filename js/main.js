@@ -1,226 +1,197 @@
-/* =====================================================
-   달빛 카페 – 화면 동작
-   0. 도구        : 가격 표시, 짧은 알림
-   1. 메뉴판 그리기 : menu.js 데이터로 카테고리별 메뉴 목록 생성
-   2. 카테고리 탭  : 누르면 해당 메뉴로 이동 + 선택 표시
-                    스크롤하면 지금 보이는 카테고리 탭이 자동 선택
-   ===================================================== */
+/* =========================================================
+   ㈜펜테크 리디자인 · 공통 스크립트
+   - 상단 띠, 헤더, 모바일 메뉴, 푸터, 고정 버튼을 모든 페이지에 넣기
+   - 스크롤 등장 효과, 숫자 올라가기, 탭, 영상·이미지 크게 보기
+   ========================================================= */
+(function () {
+  const page = document.body.dataset.page || '';
+  const menu = [
+    ['about', 'about.html', '회사소개'],
+    ['tech', 'tech.html', '기술·공법'],
+    ['cases', 'cases.html', '시공사례'],
+    ['contact', 'contact.html', '문의하기'],
+  ];
+  const nav = menu.map(([k, href, label]) => `<a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
 
-
-/* ---------- 0. 도구 ---------- */
-
-/* 3500 → "3,500원" */
-function formatPrice(won) {
-  return won.toLocaleString("ko-KR") + "원";
-}
-
-/* 실제로 받는 가격 (할인 중이면 할인가) */
-function getPrice(item) {
-  return item.salePrice || item.price;
-}
-
-/* 화면 아래에 잠깐 떴다 사라지는 알림 */
-const toast = document.getElementById("toast");
-let toastTimer = null;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("is-show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () {
-    toast.classList.remove("is-show");
-  }, 2000);
-}
-
-
-/* ---------- 1. 메뉴판 그리기 ---------- */
-
-/* 사진 대신 쓰는 그림 (8단계에서 실제 사진으로 교체) */
-const PHOTO_ICON = {
-  coffee: "☕",
-  noncoffee: "🧋",
-  "trad-drink": "🍵",
-  dessert: "🍰",
-  "trad-dessert": "🍡",
-  signature: { drink: "🌙", dessert: "🌕" }
-};
-
-function getPhotoIcon(item) {
-  const icon = PHOTO_ICON[item.category];
-  return typeof icon === "object" ? icon[item.kind] : icon;
-}
-
-/* 카테고리에 들어갈 메뉴 목록
-   추천·할인처럼 auto 가 있으면 태그로 모으고, 아니면 category 로 고른다 */
-function getMenuOf(category) {
-  if (category.auto) {
-    return MENU.filter(function (item) {
-      return item.tags.includes(category.auto);
-    });
-  }
-  return MENU.filter(function (item) {
-    return item.category === category.id;
-  });
-}
-
-/* 배지 : 품절 / 시그니처 / 추천 / 할인 */
-function badgesHTML(item) {
-  let html = "";
-  if (item.soldOut)                    html += '<span class="badge badge--soldout">품절</span>';
-  if (item.tags.includes("signature")) html += '<span class="badge badge--signature">시그니처</span>';
-  if (item.tags.includes("recommend")) html += '<span class="badge badge--recommend">추천</span>';
-  if (item.tags.includes("sale"))      html += '<span class="badge badge--sale">할인</span>';
-  return html;
-}
-
-/* 가격 : 할인 중이면 원래 가격 취소선 + 할인율 + 할인가 */
-function priceHTML(item) {
-  if (item.salePrice) {
-    const rate = Math.round((1 - item.salePrice / item.price) * 100);
-    return '<del class="menu-item__old">' + formatPrice(item.price) + "</del>" +
-           '<span class="menu-item__rate">' + rate + "%</span>" +
-           "<strong>" + formatPrice(item.salePrice) + "</strong>";
-  }
-  return "<strong>" + formatPrice(item.price) + "</strong>";
-}
-
-/* 메뉴 한 줄 */
-function menuItemHTML(item) {
-  const soldOutAttr = item.soldOut ? ' aria-disabled="true"' : "";
-  const temps = item.temps.length ? " · " + item.temps.join("·") : "";
-
-  return (
-    "<li>" +
-      '<button type="button" class="menu-item' + (item.soldOut ? " is-soldout" : "") + '" data-id="' + item.id + '"' + soldOutAttr + ">" +
-        '<span class="menu-item__info">' +
-          '<span class="menu-item__badges">' + badgesHTML(item) + "</span>" +
-          '<span class="menu-item__name">' + item.name + "</span>" +
-          '<span class="menu-item__en">' + item.en + temps + "</span>" +
-          '<span class="menu-item__desc">' + item.desc + "</span>" +
-          '<span class="menu-item__price">' + priceHTML(item) + "</span>" +
-        "</span>" +
-        '<span class="menu-item__photo" aria-hidden="true">' + getPhotoIcon(item) + "</span>" +
-      "</button>" +
-    "</li>"
-  );
-}
-
-/* 카테고리마다 목록 채우기 */
-function renderMenu() {
-  CATEGORIES.forEach(function (category) {
-    const list = document.querySelector('.menu-list[data-category="' + category.id + '"]');
-    if (!list) return;
-    list.innerHTML = getMenuOf(category).map(menuItemHTML).join("");
-  });
-}
-
-/* 메뉴를 누르면 : 품절이면 알림, 아니면 메뉴 상세 열기 (4단계) */
-document.querySelector(".menu").addEventListener("click", function (event) {
-  const button = event.target.closest(".menu-item");
-  if (!button) return;
-
-  const item = MENU.find(function (menu) {
-    return menu.id === button.dataset.id;
-  });
-
-  if (item.soldOut) {
-    showToast("🐈‍⬛ 오늘은 다 팔렸다냥…");
-    return;
+  /* ---------- 상단 띠 · 헤더 ---------- */
+  const top = document.getElementById('site-top');
+  if (top) {
+    top.outerHTML = `
+    <a class="skip" href="#main">본문 바로가기</a>
+    <div class="topbar${sessionStorage.getItem('p50-bar') === 'off' ? ' hide' : ''}" id="topbar">
+      <div class="wrap"><b>에어레카 프로젝트 50</b><span>2027년 재도장 계획 단지 50곳, 에어레카 1차 서비스 무료</span>
+        <a href="contact.html?type=p50">신청 문의 →</a></div>
+      <button class="x" type="button" aria-label="띠 닫기">×</button>
+    </div>
+    <header class="hd" id="hd"><div class="wrap">
+      <a class="logo" href="index.html" aria-label="㈜펜테크 홈"><img src="img/logo.webp" alt="㈜펜테크 Paint Technology"></a>
+      <nav class="gnb" aria-label="주 메뉴">${nav}</nav>
+      <div class="call"><div class="lang" role="group" aria-label="언어"><a class="on" href="#" aria-current="true" lang="ko">KOR</a><i aria-hidden="true">|</i><button type="button" class="en" lang="en" aria-describedby="enTip">ENG</button><span class="tip" id="enTip" role="status">영문 페이지는 준비 중입니다.</span></div>
+        <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button></div>
+    </div></header>
+    <nav class="mnav" aria-label="모바일 메뉴">${nav}<a class="btn" href="tel:1599-7041">전화 1599-7041</a></nav>`;
   }
 
-  openDetail(item);
-});
+  /* ---------- 푸터 · 고정 버튼 · 모달 ---------- */
+  const foot = document.getElementById('site-foot');
+  if (foot) {
+    foot.outerHTML = `
+    <footer class="ft"><div class="wrap">
+      <a class="logo" href="index.html"><img src="img/logo.webp" alt="㈜펜테크 Paint Technology"></a>
+      <div class="fi">
+        <dl><dt>본사 · 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+          <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+          <dt>고객문의</dt><dd><a href="tel:1599-7041">1599-7041</a></dd></dl>
+        <p class="cp">Copyright ㈜펜테크. All rights reserved. <span>· 수업 과제용 리디자인 시안 (내용 출처: pentech.kr)</span></p>
+      </div>
+      <div class="sns">
+        <a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="currentColor"/><path d="M11 5.5v9l8-4.5z" fill="#0a0b22"/></svg>옥상남 TV</a>
+        <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h6.2l5.6 8.1V1H19v18h-6.2L7.2 10.9V19H1z" fill="currentColor"/></svg>네이버 블로그</a>
+      </div>
+    </div></footer>
+    <div class="fab"><button class="up" type="button" aria-label="맨 위로">↑</button></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="크게 보기"><button class="close" type="button" aria-label="닫기">×</button><div class="box"></div></div>`;
+  }
 
-/* 메뉴 상세 창 (4단계에서 완성) */
-function openDetail(item) {
-  showToast(item.name + " 상세 창은 다음 단계에서 열린다냥");
-}
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-renderMenu();
+  /* 상단 띠 닫기 */
+  $('#topbar .x')?.addEventListener('click', () => { $('#topbar').classList.add('hide'); sessionStorage.setItem('p50-bar', 'off'); });
 
-
-/* ---------- 2. 카테고리 탭 ---------- */
-const topbar   = document.querySelector(".topbar");
-const tabsBar  = document.querySelector(".tabs");
-const tabs     = [...document.querySelectorAll(".tabs__item")];
-const groups   = [...document.querySelectorAll(".menu-group")];
-
-let activeTabId = null;       // 지금 선택된 카테고리 id
-let isTabScrolling = false;   // 탭을 눌러 이동하는 중에는 자동 선택을 잠시 멈춤
-let scrollEndTimer = null;
-
-/* 상단 바 + 탭 높이 : 메뉴 제목이 이 아래에 오도록 */
-function getStickyOffset() {
-  return topbar.offsetHeight + tabsBar.offsetHeight;
-}
-
-/* 탭 하나를 선택 상태로 바꾸고, 탭 줄 가운데로 보이게 */
-function setActiveTab(groupId) {
-  if (groupId === activeTabId) return;
-  activeTabId = groupId;
-
-  tabs.forEach(function (tab) {
-    const isOn = tab.hash === "#" + groupId;
-    tab.classList.toggle("is-active", isOn);
-
-    if (isOn) {
-      tab.setAttribute("aria-current", "true");
-      const left = tab.offsetLeft - (tabsBar.clientWidth - tab.offsetWidth) / 2;
-      tabsBar.scrollTo({ left: left, behavior: "smooth" });
-    } else {
-      tab.removeAttribute("aria-current");
-    }
+  /* 모바일 메뉴 */
+  const lang = $('.hd .lang');
+  lang?.querySelector('a.on').addEventListener('click', e => e.preventDefault());
+  lang?.querySelector('.en').addEventListener('click', () => { lang.classList.add('tip-on'); clearTimeout(lang._t); lang._t = setTimeout(() => lang.classList.remove('tip-on'), 2200); });
+  const burger = $('.burger');
+  burger?.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   });
-}
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-/* 탭을 누르면 : 바로 선택 표시 → 해당 메뉴 위치로 부드럽게 이동 */
-tabs.forEach(function (tab) {
-  tab.addEventListener("click", function (event) {
-    event.preventDefault();
-    const groupId = tab.hash.slice(1);
-    const group = document.getElementById(groupId);
-    if (!group) return;
+  /* 헤더 그림자 · 맨 위로 버튼 */
+  const hd = $('#hd'), up = $('.fab .up'), ask = $('.fab .ask');
+  const onScroll = () => {
+    hd?.classList.toggle('on', scrollY > 10);
+    up?.classList.toggle('show', scrollY > 700);
+    ask?.classList.toggle('show', scrollY > 600);
+  };
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { onScroll(); tick = false; }); } }, { passive: true }); onScroll();
+  up?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
-    setActiveTab(groupId);
-    isTabScrolling = true;
+  /* ---------- 스크롤 등장 효과 ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  window.PT = window.PT || {};
+  /* 사진은 처음에 거의 다 가려져 있어서(크롬은 가려진 부분을 안 보이는 것으로 셈) 한 줄만 보여도 등장 */
+  const ioi = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); ioi.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  PT.reveal = (root = document) => { $$('.rv', root).forEach(el => io.observe(el)); $$('.rv-img', root).forEach(el => ioi.observe(el)); };
 
-    const top = group.getBoundingClientRect().top + window.scrollY - getStickyOffset();
-    window.scrollTo({ top: top, behavior: "smooth" });
-  });
-});
+  /* ---------- 숫자 올라가기 ---------- */
+  const countIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length;
+    const start = parseFloat(el.dataset.from || 0), dur = 1600, t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), v = start + (end - start) * (1 - Math.pow(1 - p, 4));
+      el.textContent = v.toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step); countIO.unobserve(el);
+  }), { threshold: .6 });
+  PT.count = (root = document) => $$('[data-count]', root).forEach(el => countIO.observe(el));
 
-/* 스크롤하면 : 상단 탭 바로 아래에 걸린 카테고리를 선택 */
-function updateTabByScroll() {
-  const line = getStickyOffset() + 8;
-  let currentId = groups[0].id;
-
-  groups.forEach(function (group) {
-    if (group.getBoundingClientRect().top <= line) {
-      currentId = group.id;
+  /* ---------- 글자 탭 : 지금 보고 있는 구역 표시 ---------- */
+  $$('.ptabs[data-spy-nav]').forEach(nav => {
+    const links = $$('a[href^="#"]', nav), secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const row = nav.querySelector('.wrap') || nav;
+    let tops = [], busy = false;
+    const measure = () => (tops = secs.map(s => s.getBoundingClientRect().top + scrollY));
+    const spy = () => {
+      busy = false;
+      const y = scrollY + innerHeight * .35; let i = 0;
+      tops.forEach((t, j) => { if (t <= y) i = j; });
+      links.forEach((a, j) => {
+        const on = j === i;
+        /* 페이지는 그대로 두고 탭 줄만 옆으로 (모바일) */
+        if (on && !a.classList.contains('on') && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+        a.classList.toggle('on', on);
+      });
+    };
+    if (secs.length) {
+      measure(); spy();
+      addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(spy); } }, { passive: true });
+      addEventListener('resize', () => { measure(); spy(); });
+      addEventListener('load', () => { measure(); spy(); });
+      setTimeout(measure, 1500);
+      new ResizeObserver(() => measure()).observe(document.body);
+      /* 탭을 누르면 구역 제목이 탭 바로 아래(70px)에 오게 */
+      links.forEach((a, j) => a.addEventListener('click', e => {
+        const sec = secs[j]; if (!sec) return;
+        e.preventDefault();
+        const head = sec.querySelector('.eb, .tt, h2') || sec;
+        let y = 0; for (let el = head; el; el = el.offsetParent) y += el.offsetTop; /* 등장 효과로 움직인 거리는 빼고 */
+        y = y - nav.getBoundingClientRect().height - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hd')) - 70;
+        scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        history.replaceState(null, '', a.getAttribute('href'));
+      }));
     }
   });
 
-  setActiveTab(currentId);
-}
+  /* ---------- 탭 (data-tabs) ---------- */
+  PT.tabs = (root = document) => $$('[data-tabs]', root).forEach(box => {
+    const btns = $$('[data-tab]', box), panels = $$('[data-panel]', box);
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      panels.forEach(p => {
+        const show = p.dataset.panel === b.dataset.tab;
+        p.hidden = !show;
+        if (show) { $$('.rv, .rv-img', p).forEach(el => el.classList.add('in')); }
+      });
+    }));
+  });
 
-let scrollTicking = false;
-window.addEventListener("scroll", function () {
-  /* 탭으로 이동 중이면 스크롤이 멈춘 뒤에 잠금을 푼다 */
-  if (isTabScrolling) {
-    clearTimeout(scrollEndTimer);
-    scrollEndTimer = setTimeout(function () {
-      isTabScrolling = false;
-    }, 150);
-    return;
+  /* ---------- 영상 · 이미지 크게 보기 ---------- */
+  const modal = $('#modal'), box = modal && $('.box', modal);
+  const close = () => { modal.classList.remove('open'); setTimeout(() => (box.innerHTML = ''), 300); document.body.style.overflow = ''; };
+  PT.play = (id, title = '') => {
+    box.innerHTML = `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="cap"><span>${title}</span><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></div>`;
+    modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('.close', modal).focus();
+  };
+  PT.zoom = (src, alt) => {
+    box.innerHTML = `<img class="big" src="${src}" alt="${alt}"><div class="cap"><span>${alt}</span></div>`;
+    modal.classList.add('open'); document.body.style.overflow = 'hidden';
+  };
+  if (modal) {
+    $('.close', modal).addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   }
+  document.addEventListener('click', e => {
+    const v = e.target.closest('[data-yt]');
+    if (v) { e.preventDefault(); PT.play(v.dataset.yt, v.dataset.title || ''); return; }
+    const z = e.target.closest('[data-zoom]');
+    if (z) { e.preventDefault(); PT.zoom(z.dataset.zoom, z.dataset.title || ''); }
+  });
 
-  if (!scrollTicking) {
-    scrollTicking = true;
-    requestAnimationFrame(function () {
-      updateTabByScroll();
-      scrollTicking = false;
-    });
-  }
-}, { passive: true });
+  /* 영상 카드 HTML (videos.js 의 데이터 사용) */
+  PT.vcard = (v, tagLabel) => `<button class="vcard" type="button" data-yt="${v.id}" data-title="${v.title}">
+      <span class="th"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"></span>
+      <span class="tag">${tagLabel || v.tagLabel}</span><h3>${v.title}</h3></button>`;
 
-updateTabByScroll();
+  document.addEventListener('DOMContentLoaded', () => {
+    const ph = $('.phead .wrap'), lb = $('.phead .lbl');
+    if (ph && lb) ph.insertAdjacentHTML('beforeend', `<p class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><i>|</i><b>${lb.textContent}</b></p>`);
+    PT.tabs();
+    /* 주소 끝에 ?all 을 붙이면 효과 없이 전부 보여줌 (화면 캡처용) */
+    if (/[?&]all\b/.test(location.search)) { document.documentElement.classList.add('shot'); $$('.rv, .rv-img').forEach(el => el.classList.add('in')); $$('[data-count]').forEach(el => (el.textContent = el.dataset.count)); }
+    else { PT.reveal(); PT.count(); }
+  });
+})();

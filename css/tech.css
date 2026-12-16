@@ -498,3 +498,7 @@
 /* 사진 줄 : 옆으로는 밀리고(트랙패드 · 손가락 · 끌기) 위아래로는 안 움직임 */
 .pgal, .cgal { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: auto; padding-bottom: 0; scroll-snap-type: x proximity; }
 .pgal.drag, .cgal.drag { scroll-snap-type: none; }
+
+/* v10 : 탭을 바꿔도 글 시작 위치가 같게 (사진 높이와 상관없이 위쪽 맞춤) */
+.intro .wrap { align-items: start; }
+.intro .wrap > div:first-child { padding-top: 8px; }
