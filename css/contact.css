@@ -258,3 +258,5 @@
   #acc button b { grid-column: 1; grid-row: 2; }
   #acc button i { grid-column: 2; grid-row: 2; justify-self: end; }
 }
+/* 답 글 : 위 질문(Q)과 +/- 버튼 폭 안쪽으로 */
+@media (max-width: 720px) { #acc .in { padding-left: 30px; padding-right: 30px; } }
