@@ -549,3 +549,28 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 .bh .c { animation: bhIn .6s calc(.15s + var(--k) * .07s) var(--ease) both, bhTo .8s calc(var(--r) + .05s) ease forwards; }
 .bh .cover { animation-duration: 1s; }
 .bh .sub { animation-delay: calc(var(--r) + .5s); }
+
+/* v23 : 하단 고정 상담 바 */
+.dock { position: fixed; z-index: 45; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 18px; width: min(820px, calc(100% - 48px)); padding: 10px 10px 10px 14px; background: #fff; border: 1.5px solid var(--navy); border-radius: 999px; box-shadow: 0 18px 40px rgba(12,9,98,.18); transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .45s var(--ease), opacity .3s; }
+.dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.dk-chip { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 700; }
+.dk-t { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.dk-t b { font-size: 19px; font-weight: 800; color: var(--ink); }
+.dk-t span { padding-left: 14px; border-left: 1px solid var(--line); font-size: 18px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; }
+.dk-tel { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 800; color: var(--navy); }
+.dk-tel svg { width: 20px; height: 20px; fill: currentColor; }
+.dk-go { flex: none; padding: 14px 26px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 18px; font-weight: 700; transition: background .25s; }
+.dk-go:hover { background: var(--navy-2); }
+/* 바가 떠 있을 때 맨 위로 버튼은 바 위로 */
+body.docked .fab { bottom: 104px; transition: bottom .45s var(--ease); }
+.fab { transition: bottom .45s var(--ease); }
+@media (max-width: 1100px) { .dk-t span { display: none; } }
+@media (max-width: 720px) {
+  .dock { bottom: 12px; width: calc(100% - 24px); gap: 10px; padding: 8px 8px 8px 16px; }
+  .dk-chip, .dk-t span { display: none; }
+  .dk-t b { font-size: 17px; white-space: normal; line-height: 1.3; }
+  .dk-tel { width: 46px; height: 46px; justify-content: center; border-radius: 50%; background: var(--navy-soft); }
+  .dk-tel span { display: none; }
+  .dk-go { padding: 13px 18px; font-size: 17px; }
+  body.docked .fab { bottom: 84px; }
+}
