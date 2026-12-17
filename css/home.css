@@ -500,3 +500,11 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 #cases .allbox { display: flex; justify-content: center; margin-top: 36px; }
 #cases .allbox .fmore { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 999px; background: #fff; font-size: 18px; font-weight: 700; color: var(--ink); transition: background .25s, color .25s; }
 #cases .allbox .fmore:hover { background: var(--navy); color: #fff; }
+
+/* v18 : 공법 카드 '자세히 보기' — 흰 글씨 한 덩어리 버튼 (올리면 나타남) */
+.mc .mgo { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: 18px; font-weight: 700; max-height: 0; opacity: 0; overflow: hidden; border-width: 0; transition: max-height .45s var(--ease), opacity .35s, margin .45s var(--ease), background .25s, color .25s; }
+.mc .mgo i { font-style: normal; transition: transform .3s var(--ease); }
+.mc:hover .mgo, .mc:focus-visible .mgo { max-height: 46px; opacity: 1; margin-top: 18px; border-width: 1px; }
+.mc .mgo:hover, .mc:hover .mgo:hover { background: #fff; color: var(--navy); }
+.mc:hover .mgo i { transform: translateX(4px); }
+@media (max-width: 720px) { .mc .mgo { max-height: 46px; opacity: 1; margin-top: 16px; border-width: 1px; } }

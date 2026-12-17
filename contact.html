@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>문의하기 | ㈜펜테크</title>
 <meta name="description" content="㈜펜테크 시공 상담 · 견적 · 협약 · 에어레카 프로젝트 50 문의와 자주 묻는 질문">
-<link rel="stylesheet" href="css/style.css?v=y12">
-<link rel="stylesheet" href="css/contact.css?v=y10">
+<link rel="stylesheet" href="css/style.css?v=y13">
+<link rel="stylesheet" href="css/contact.css?v=y11">
 </head>
 <body data-page="contact">
 <div id="site-top"></div>
@@ -45,11 +45,12 @@
         <fieldset class="types">
           <legend>문의 종류<i>*</i></legend>
           <label><input type="radio" name="type" value="p50"><span><b>프로젝트 50 <em class="new">NEW</em></b><small>에어레카 무료 진단 신청</small></span></label>
-          <label><input type="radio" name="type" value="build" checked><span><b>시공 상담</b><small>누수 · 균열 · 바닥</small></span></label>
+          <label><input type="radio" name="type" value="build"><span><b>시공 상담</b><small>누수 · 균열 · 바닥</small></span></label>
           <label><input type="radio" name="type" value="quote"><span><b>견적 문의</b><small>면적 · 공법별 비용</small></span></label>
           <label><input type="radio" name="type" value="partner"><span><b>협약 문의</b><small>시공 협력 · 자재 · 지역</small></span></label>
         </fieldset>
-        <p class="hint" id="typeHint"></p>
+        <p class="hint" id="typeHint">문의 종류를 골라 주시면 알맞은 안내가 나옵니다.</p>
+        <em class="err" id="typeErr"></em>
 
         <div class="row2">
           <div class="f"><label for="org" id="orgLabel">단지 · 건물명<i>*</i></label><input id="org" name="org" placeholder="○○ 아파트" required autocomplete="organization"><em class="err"></em></div>
@@ -63,7 +64,7 @@
         <fieldset class="f where">
           <legend>시공 부위<i>*</i><small class="multi">여러 개 선택 가능</small></legend>
           <div class="wchips">
-            <label><input type="checkbox" name="part" value="roof" checked><span>지붕</span></label>
+            <label><input type="checkbox" name="part" value="roof"><span>지붕</span></label>
             <label><input type="checkbox" name="part" value="wall"><span>외벽</span></label>
             <label><input type="checkbox" name="part" value="floor"><span>바닥</span></label>
             <label><input type="checkbox" name="part" value="etc"><span>기타</span></label>
@@ -107,7 +108,7 @@
 </main>
 
 <div id="site-foot"></div>
-<script src="js/main.js?v=y12"></script>
+<script src="js/main.js?v=y13"></script>
 <script src="js/faq.js"></script>
 <script>
 /* ---------- 문의 양식 ---------- */
@@ -123,6 +124,7 @@
     const r = form.querySelector(`input[name=type][value="${v}"]`); if (!r) return;
     r.checked = true;
     document.getElementById('typeHint').textContent = hints[v];
+    document.getElementById('typeErr').textContent = ''; form.querySelector('.types').classList.remove('bad');
     document.getElementById('orgLabel').innerHTML = (v === 'partner' ? '회사명' : '단지 · 건물명') + '<i>*</i>';
     $('#org').placeholder = v === 'partner' ? '○○ 건설' : '○○ 아파트';
     $('#who').placeholder = v === 'partner' ? '영업팀 홍길동' : '관리소장 홍길동';
@@ -132,7 +134,7 @@
 
   /* 주소로 미리 고르기: contact.html?type=p50&part=wall */
   const P = new URLSearchParams(location.search);
-  setType(P.get('type') || 'build');
+  if (P.get('type')) setType(P.get('type'));
   if (P.get('part')) { const k = { road: 'floor', poly: 'roof', aireka: 'wall' }[P.get('part')] || P.get('part'); if (form.querySelector(`input[name=part][value="${k}"]`)) form.querySelectorAll('input[name=part]').forEach(c => (c.checked = c.value === k)); }
   if (P.get('type')) setTimeout(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { setType(b.dataset.pick); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#org').focus({ preventScroll: true }), 600); }));
@@ -167,13 +169,17 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     const bad = Object.keys(rules).filter(id => !check(id));
+    const ty = !!form.querySelector('input[name=type]:checked');
+    document.getElementById('typeErr').textContent = ty ? '' : '문의 종류를 골라 주세요.';
+    form.querySelector('.types').classList.toggle('bad', !ty);
+    if (!ty) bad.unshift('type');
     const pt = !!form.querySelector('input[name=part]:checked');
     document.getElementById('partErr').textContent = pt ? '' : '시공 부위를 하나 이상 골라 주세요.';
     form.querySelector('.where').classList.toggle('bad', !pt);
     if (!pt) bad.push('part');
     const ag = $('#agree').checked;
     document.getElementById('agreeErr').textContent = ag ? '' : '개인 정보 수집에 동의해 주세요.';
-    if (bad.length || !ag) { (bad[0] === 'part' ? form.querySelector('input[name=part]') : bad[0] ? $('#' + bad[0]) : $('#agree')).focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
+    if (bad.length || !ag) { (bad[0] === 'type' ? form.querySelector('input[name=type]') : bad[0] === 'part' ? form.querySelector('input[name=part]') : bad[0] ? $('#' + bad[0]) : $('#agree')).focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
     const names = { p50: '프로젝트 50', build: '시공 상담', quote: '견적 문의', partner: '협약 문의' };
     const parts = [...form.querySelectorAll('input[name=part]:checked')].map(c => c.nextElementSibling.textContent);
     document.getElementById('doneTxt').innerHTML = `<b>${names[form.type.value]}</b> · ${$('#org').value.replace(/</g, '&lt;')}${parts.length ? ' · ' + parts.join(', ') : ''}<br>담당자가 남겨 주신 연락처로 연락드립니다.`;
@@ -182,7 +188,7 @@
   document.getElementById('again').addEventListener('click', () => {
     form.reset(); form.classList.remove('sent'); document.getElementById('done').hidden = true;
     form.querySelectorAll('.bad').forEach(b => b.classList.remove('bad')); document.getElementById('msgCnt').textContent = '0 / 1000';
-    setType('build');
+    document.getElementById('typeHint').textContent = '문의 종류를 골라 주시면 알맞은 안내가 나옵니다.';
   });
 })();
 
