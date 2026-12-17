@@ -508,3 +508,19 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 .mc .mgo:hover, .mc:hover .mgo:hover { background: #fff; color: var(--navy); }
 .mc:hover .mgo i { transform: translateX(4px); }
 @media (max-width: 720px) { .mc .mgo { max-height: 46px; opacity: 1; margin-top: 16px; border-width: 1px; } }
+
+/* v19 : 모바일 */
+@media (max-width: 720px) {
+  /* 618% 막대 : 글자 칸 좁게 */
+  .nc.big { padding: 24px 22px 24px; }
+  .nc.big .n b { font-size: 72px; }
+  .nc.big .bars { gap: 16px; }
+  .nc.big .bar { grid-template-columns: 62px 1fr auto; gap: 10px; }
+  .nc.big .bar em { grid-column: auto; white-space: nowrap; font-size: 16px; text-align: right; }
+  .nc.big .l { font-size: 19px; }
+  /* 공법 카드 수치 : 숫자 아래에 설명 */
+  .mc .kpi { flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* 숫자 카드 높이 맞춤 */
+  #trust .ncards { gap: 12px; }
+  #trust .nc:not(.big) { min-height: 0; }
+}

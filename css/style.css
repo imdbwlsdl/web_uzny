@@ -358,3 +358,19 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
 /* v15 : 하위 메뉴 상자 작게 — 남색 선 · 둥근 모서리 없음 */
 .gnb .sub ul { min-width: 180px; padding: 12px 10px; gap: 0; border-top: 0; border-radius: 0; box-shadow: 0 16px 32px rgba(12,9,98,.12); }
 .gnb .sub a { padding: 6px 16px; border-radius: 0; font-size: 16px; line-height: 1.6; }
+
+/* v16 : 모바일 */
+/* 모바일 메뉴 : 큰 메뉴 + 하위 메뉴 알약, 전화 버튼 글씨 흰색 */
+.mnav { overflow-y: auto; gap: 0; padding: 18px 24px 30px; }
+.mnav .mg { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+.mnav a.mm { display: block; padding: 0; border: 0; font-size: 24px; font-weight: 800; color: var(--ink); }
+.mnav a.mm.on { color: var(--navy); }
+.mnav .ms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mnav .ms a { padding: 7px 14px; border: 0; border-radius: 999px; background: var(--bg2); font-size: 16px; font-weight: 600; color: var(--sub); }
+.mnav .btn { margin-top: 24px; color: #fff; justify-content: center; flex: none; }
+@media (max-width: 720px) {
+  /* 상단 띠 : 한 줄 (설명 글은 숨김) */
+  .topbar .wrap { flex-wrap: nowrap; justify-content: flex-start; padding: 11px 40px 11px 0; gap: 12px; }
+  .topbar .wrap span { display: none; }
+  .topbar b, .topbar a { white-space: nowrap; }
+}

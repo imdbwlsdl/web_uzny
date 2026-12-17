@@ -20,6 +20,8 @@
   };
   const gnav = menu.map(([k, href, label]) => `<div class="gi"><a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>
     <div class="sub"><ul>${subs[k].map(([h, t]) => `<li><a href="${href}${h}">${t}</a></li>`).join('')}</ul></div></div>`).join('');
+  /* 모바일 메뉴 : 큰 메뉴 아래에 하위 메뉴를 작은 알약으로 */
+  const mnav = menu.map(([k, href, label]) => `<div class="mg"><a class="mm${k === page ? ' on' : ''}" href="${href}">${label}</a><div class="ms">${subs[k].map(([h, t]) => `<a href="${href}${h}">${t}</a>`).join('')}</div></div>`).join('');
   const nav = menu.map(([k, href, label]) => `<a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
 
   /* ---------- 상단 띠 · 헤더 ---------- */
@@ -38,7 +40,7 @@
       <div class="call"><div class="lang" role="group" aria-label="언어"><a class="on" href="#" aria-current="true" lang="ko">KOR</a><i aria-hidden="true">|</i><button type="button" class="en" lang="en" aria-describedby="enTip">ENG</button><span class="tip" id="enTip" role="status">영문 페이지는 준비 중입니다.</span></div>
         <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button></div>
     </div></header>
-    <nav class="mnav" aria-label="모바일 메뉴">${nav}<a class="btn" href="tel:1599-7041">전화 1599-7041</a></nav>`;
+    <nav class="mnav" aria-label="모바일 메뉴">${mnav}<a class="btn" href="tel:1599-7041">전화 1599-7041</a></nav>`;
   }
 
   /* ---------- 푸터 · 고정 버튼 · 모달 ---------- */
