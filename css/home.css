@@ -525,3 +525,21 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
   #trust .nc:not(.big) { min-height: 0; }
 }
 @media (max-width: 720px) { .p50 .acts .more { align-self: center; } }
+
+/* v21 : AI 외벽 진단 — 흰 바탕, 포인트만 남색 */
+.aireka { background: #fff; color: var(--ink); border-top: 1px solid var(--line); }
+.aireka .body { color: var(--sub); }
+.steps button { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+.steps button:hover { border-color: var(--navy); }
+.steps b { color: var(--mute); }
+.steps span { color: var(--sub); }
+.steps strong { color: var(--ink); }
+.steps i { background: var(--navy); }
+.steps .on button { background: var(--navy); border-color: var(--navy); }
+.steps .on b { color: rgba(255,255,255,.6); }
+.steps .on strong { color: #fff; }
+.steps .on span { color: rgba(255,255,255,.78); }
+.steps .on i { background: #fff; }
+.scan { border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(12,9,98,.10); }
+.p50 { background: var(--navy-soft); }
+.p50 .chip { background: #fff; }
