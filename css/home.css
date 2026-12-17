@@ -574,3 +574,10 @@ body.docked .ft { padding-bottom: 84px; }
   .dock .btn { height: 46px; padding: 0 18px; font-size: 17px; }
   body.docked .fab { bottom: 84px; }
 }
+
+/* v25 : 움직임 줄이기 — 첫 화면 흰 화면 연출은 살리고 빠르게 (1.6초 → 0.9초) */
+.bh { --r: .9s; }
+.bh .c { animation: bhIn .45s calc(.05s + var(--k) * .04s) var(--ease) both, bhTo .6s calc(var(--r) + .05s) ease forwards; }
+.bh .cover { animation-duration: .7s; }
+.bh .bg { animation-duration: 1.4s; }
+.bh .sub { animation-delay: calc(var(--r) + .3s); }

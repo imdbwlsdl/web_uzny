@@ -378,3 +378,12 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
   /* 옆으로 넘기는 알약 버튼 줄 : 첫 버튼이 화면 끝에 붙지 않게 (페이지별 여백 덮어쓰기 방지) */
   .pills { padding-left: 24px !important; padding-right: 24px !important; scroll-padding-left: 24px; }
 }
+
+/* v18 : 움직임 줄이기 (50대 눈높이) */
+/* 스크롤 등장 : 거리 짧게, 빠르게, 순서 지연 없이 */
+.rv { transform: translateY(12px) !important; transition: opacity .45s ease, transform .45s ease !important; transition-delay: 0s !important; }
+.rv.in { transform: none !important; }
+/* 사진 걷히는 효과 없이 바로 보이게 */
+.rv-img, .rv-img:not(.in) { clip-path: none !important; transition: none !important; }
+/* 마우스 올렸을 때 사진 확대 효과 끄기 */
+.vmain:hover img, .mc:hover img, .case:hover img, a:hover img, button:hover img { transform: none !important; }
