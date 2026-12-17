@@ -543,3 +543,9 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 .scan { border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(12,9,98,.10); }
 .p50 { background: var(--navy-soft); }
 .p50 .chip { background: #fff; }
+
+/* v22 : 첫 화면 흰 화면 대기 줄이기 (2.7초 → 1.6초) */
+.bh { --r: 1.6s; }
+.bh .c { animation: bhIn .6s calc(.15s + var(--k) * .07s) var(--ease) both, bhTo .8s calc(var(--r) + .05s) ease forwards; }
+.bh .cover { animation-duration: 1s; }
+.bh .sub { animation-delay: calc(var(--r) + .5s); }
