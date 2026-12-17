@@ -166,13 +166,13 @@
 .esg-rows b { font-size: 60px; font-weight: 800; line-height: 1; color: #c9ccd6; transition: color .35s; }
 .esg-rows span { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.45; }
 .esg-rows small { display: block; font-size: 18px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--lbl); }
-.esg-rows ul { display: grid; gap: 4px; opacity: 0; max-width: 0; overflow: hidden; white-space: nowrap; transition: opacity .35s; }
-.esg-rows li { font-size: 18px; color: rgba(255,255,255,.85); }
-.esg-rows li::before { content: "·"; margin-right: 8px; }
+.esg-rows .ul { display: grid; gap: 4px; opacity: 0; max-width: 0; overflow: hidden; white-space: nowrap; transition: opacity .35s; }
+.esg-rows .li { font-size: 18px; color: rgba(255,255,255,.85); }
+.esg-rows .li::before { content: "·"; margin-right: 8px; }
 .esg-rows .on { background: var(--navy); }
 .esg-rows .on b, .esg-rows .on span { color: #fff; }
 .esg-rows .on small { color: rgba(255,255,255,.65); }
-.esg-rows .on ul { opacity: 1; max-width: none; }
+.esg-rows .on .ul { opacity: 1; max-width: none; }
 /* 특허 : 탭 줄 오른쪽에 화살표 */
 .cert-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .cert-bar .cert-f { padding: 34px 0 30px; }
@@ -180,9 +180,9 @@
 @media (max-width: 1080px) {
   .ov .ph { height: 380px; }
   .esg-rows button { grid-template-columns: 70px 1fr; padding: 26px 30px; border-radius: 26px; }
-  .esg-rows ul { grid-column: 1 / -1; white-space: normal; }
-  .esg-rows .on ul { max-width: none; }
-  .esg-rows button:not(.on) ul { display: none; }
+  .esg-rows .ul { grid-column: 1 / -1; white-space: normal; }
+  .esg-rows .on .ul { max-width: none; }
+  .esg-rows button:not(.on) .ul { display: none; }
 }
 @media (max-width: 720px) {
   .esg-rows b { font-size: 42px; }
@@ -238,3 +238,7 @@
 }
 /* 특허 · 인증 : 좌우로만 넘김 (상하 스크롤 없앰) */
 .certs { overflow-y: hidden; }
+
+/* v11 : ESG 목록을 버튼 안에 허용되는 span으로 (W3C) */
+.esg-rows .li { display: block; }
+.esg-rows .li, .esg-rows .on .li { font-weight: 400; color: rgba(255,255,255,.85); }

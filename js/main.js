@@ -165,7 +165,7 @@
   PT.tabs = (root = document) => $$('[data-tabs]', root).forEach(box => {
     const btns = $$('[data-tab]', box), panels = $$('[data-panel]', box);
     btns.forEach(b => b.addEventListener('click', () => {
-      btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute(x.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed', x === b); });
       panels.forEach(p => {
         const show = p.dataset.panel === b.dataset.tab;
         p.hidden = !show;

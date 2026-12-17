@@ -92,7 +92,7 @@
     <div class="mctl rv d2"><div class="mbar"><i id="mbar"></i></div>
       <button type="button" class="mprev" aria-label="이전 공법" disabled>←</button><button type="button" class="mnext" aria-label="다음 공법">→</button></div>
     </div>
-    <div class="mcards rv d2" id="mcards" tabindex="0" aria-label="공법 카드, 옆으로 넘겨 보세요"></div>
+    <div class="mcards rv d2" id="mcards" tabindex="0" role="region" aria-label="공법 카드, 옆으로 넘겨 보세요"></div>
   </div></section>
 
   <!-- 4. 시공 영상 -->
@@ -101,11 +101,11 @@
     <h2 class="tt rv d1">현장에서<br><em>직접 보여드립니다.</em></h2>
     <p class="body rv d2">김진수 대표가 직접 옥상에 올라 원인과 해결 과정을 설명합니다.</p>
     <div data-tabs>
-      <div class="pills case-tabs rv" role="tablist">
-        <button class="on" data-tab="roof" role="tab" aria-selected="true">지붕</button>
-        <button data-tab="wall" role="tab">외벽</button>
-        <button data-tab="floor" role="tab">바닥</button>
-        <button data-tab="aireka" role="tab">에어레카</button>
+      <div class="pills case-tabs rv">
+        <button class="on" type="button" data-tab="roof" aria-pressed="true">지붕</button>
+        <button data-tab="wall" type="button">외벽</button>
+        <button data-tab="floor" type="button">바닥</button>
+        <button data-tab="aireka" type="button">에어레카</button>
       </div>
       <div class="case-panels rv" id="casePanels"></div>
       <div class="allbox"><a class="fmore" href="cases.html">시공 영상 전체 보기 →</a></div>
@@ -178,7 +178,7 @@
 </main>
 
 <div id="site-foot"></div>
-<script src="js/main.js?v=y16"></script>
+<script src="js/main.js?v=y17"></script>
 <script src="js/videos.js"></script>
 <script src="js/tech-data.js?v=t6"></script>
 <script>

@@ -7,7 +7,7 @@
 <link rel="icon" href="img/favicon.ico" type="image/x-icon">
 <meta name="description" content="㈜펜테크 회사 개요, CEO 인사말, 연혁, 비전, ESG 경영, 특허·인증">
 <link rel="stylesheet" href="css/style.css?v=y18">
-<link rel="stylesheet" href="css/about.css?v=y10">
+<link rel="stylesheet" href="css/about.css?v=y11">
 </head>
 <body data-page="about">
 <div id="site-top"></div>
@@ -89,10 +89,10 @@
   <section class="sec esg" id="esg" data-spy><div class="wrap">
     <div><span class="eb rv">ESG 경영</span>
       <h2 class="tt rv d1">기술로 건물과 자연을 보호하고,<br><em>책임 있는 실천으로 신뢰를 더합니다.</em></h2></div>
-    <div class="esg-rows" role="tablist">
-      <button class="on rv" role="tab" aria-selected="true"><i class="bgi" style="background-image:url(img/esg_e.webp)" aria-hidden="true"></i><b>E</b><span><small>Environmental</small>환경을 지키는 기술, 더 오래가는 건물</span><ul><li>친환경 인증 · 녹색기술 방수 도막재 개발</li><li>재시공 · 폐기물 감소</li><li>차열 기술로 에너지 절감</li></ul></button>
-      <button class="rv d1" role="tab" aria-selected="false"><i class="bgi" style="background-image:url(img/esg_s.webp)" aria-hidden="true"></i><b>S</b><span><small>Social</small>기술이 사람을 지켜야 한다는 믿음</span><ul><li>협력사 상생 · 공정 계약</li><li>직원 안전교육 · 현장 안전 규정 준수</li><li>사단법인 ‘사랑의 파란우산’ 설립 (2024.09)</li></ul></button>
-      <button class="rv d2" role="tab" aria-selected="false"><i class="bgi" style="background-image:url(img/esg_g.webp)" aria-hidden="true"></i><b>G</b><span><small>Governance</small>투명함과 정직함을 기반으로</span><ul><li>윤리경영 · 투명한 의사결정 (ERP 구축)</li><li>계약 · 시공 프로세스 투명성</li><li>품질 안전관리 문서화 (DX 강화)</li></ul></button>
+    <div class="esg-rows">
+      <button class="on rv" aria-expanded="true"><i class="bgi" style="background-image:url(img/esg_e.webp)" aria-hidden="true"></i><b>E</b><span><small>Environmental</small>환경을 지키는 기술, 더 오래가는 건물</span><span class="ul"><span class="li">친환경 인증 · 녹색기술 방수 도막재 개발</span><span class="li">재시공 · 폐기물 감소</span><span class="li">차열 기술로 에너지 절감</span></span></button>
+      <button class="rv d1" aria-expanded="false"><i class="bgi" style="background-image:url(img/esg_s.webp)" aria-hidden="true"></i><b>S</b><span><small>Social</small>기술이 사람을 지켜야 한다는 믿음</span><span class="ul"><span class="li">협력사 상생 · 공정 계약</span><span class="li">직원 안전교육 · 현장 안전 규정 준수</span><span class="li">사단법인 ‘사랑의 파란우산’ 설립 (2024.09)</span></span></button>
+      <button class="rv d2" aria-expanded="false"><i class="bgi" style="background-image:url(img/esg_g.webp)" aria-hidden="true"></i><b>G</b><span><small>Governance</small>투명함과 정직함을 기반으로</span><span class="ul"><span class="li">윤리경영 · 투명한 의사결정 (ERP 구축)</span><span class="li">계약 · 시공 프로세스 투명성</span><span class="li">품질 안전관리 문서화 (DX 강화)</span></span></button>
     </div>
   </div></section>
 
@@ -124,7 +124,7 @@
 </main>
 
 <div id="site-foot"></div>
-<script src="js/main.js?v=y16"></script>
+<script src="js/main.js?v=y17"></script>
 <script src="js/certs.js"></script>
 <script>
 /* ---------- 연혁 (pentech.kr 연혁 원문) ---------- */
@@ -189,7 +189,7 @@ document.querySelectorAll('.cert-f button').forEach(b => b.addEventListener('cli
 
 /* ---------- ESG : 누르거나 올리면 그 줄이 남색으로 펼쳐짐 ---------- */
 document.querySelectorAll('.esg-rows button').forEach(b => {
-  const go = () => document.querySelectorAll('.esg-rows button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  const go = () => document.querySelectorAll('.esg-rows button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); });
   b.addEventListener('click', go); b.addEventListener('mouseenter', go);
 });
 </script>
