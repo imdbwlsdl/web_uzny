@@ -16,7 +16,7 @@
     about: [['#overview', '개요'], ['#ceo', 'CEO 인사말'], ['#history', '연혁'], ['#vision', '비전'], ['#esg', 'ESG 경영'], ['#cert', '특허 · 인증']],
     tech: [['#roof', '루프가드'], ['#wall', '월터가드'], ['#floor', '펜터가드'], ['#road', '로드가드'], ['#poly', '폴리우레아'], ['#aireka', '에어레카']],
     cases: [['#feat', '대표 현장'], ['#all', '공법별 영상'], ['#chan', '옥상남TV']],
-    contact: [['#ask', '문의하기'], ['#faq', '자주 묻는 질문']],
+    contact: [['?type=build#ask', '시공 상담'], ['?type=quote#ask', '견적 문의'], ['?type=partner#ask', '협약 문의'], ['#faq', '자주 묻는 질문']],
   };
   const gnav = menu.map(([k, href, label]) => `<div class="gi"><a href="${href}"${k === page ? ' class="on" aria-current="page"' : ''}>${label}</a>
     <div class="sub"><ul>${subs[k].map(([h, t]) => `<li><a href="${href}${h}">${t}</a></li>`).join('')}</ul></div></div>`).join('');
