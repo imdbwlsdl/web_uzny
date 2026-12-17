@@ -524,3 +524,4 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
   #trust .ncards { gap: 12px; }
   #trust .nc:not(.big) { min-height: 0; }
 }
+@media (max-width: 720px) { .p50 .acts .more { align-self: center; } }

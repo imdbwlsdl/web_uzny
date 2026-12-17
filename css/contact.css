@@ -246,3 +246,15 @@
 /* v10 : 시공 부위 여러 개 선택 */
 .where legend .multi { margin-left: 10px; font-size: 16px; font-weight: 500; color: var(--sub); }
 .where .err { display: block; }
+
+/* v11 : 모바일 — 양식 간격 고르게, 자주 묻는 질문 제목 왼쪽 · 질문 한 줄로 */
+@media (max-width: 720px) {
+  .form .f { margin-bottom: 24px; }
+  .row2 { row-gap: 0 !important; }
+  .types { margin-bottom: 8px; }
+  .faq .fhead { flex-direction: column; align-items: stretch; text-align: left; gap: 20px; }
+  .faq .fhead .search { width: 100%; margin-bottom: 0; }
+  #acc button { grid-template-columns: 1fr 36px; column-gap: 14px; align-items: center; }
+  #acc button b { grid-column: 1; grid-row: 2; }
+  #acc button i { grid-column: 2; grid-row: 2; justify-self: end; }
+}

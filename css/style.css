@@ -374,3 +374,7 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
   .topbar .wrap span { display: none; }
   .topbar b, .topbar a { white-space: nowrap; }
 }
+@media (max-width: 720px) {
+  /* 옆으로 넘기는 알약 버튼 줄 : 첫 버튼이 화면 끝에 붙지 않게 (페이지별 여백 덮어쓰기 방지) */
+  .pills { padding-left: 24px !important; padding-right: 24px !important; scroll-padding-left: 24px; }
+}
