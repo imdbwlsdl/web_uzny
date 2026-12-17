@@ -254,12 +254,13 @@
   </div>
 </aside>
 <script>
-/* 첫 화면을 지나면 나타나고, 아래 문의 띠·푸터가 보이면 숨김 */
+/* 조금만 내려도(80px) 나타나고, 아래 문의 띠·푸터가 보이면 숨김 */
 (() => {
-  const dock = document.getElementById('dock'), hero = document.querySelector('.bh'), cta = document.querySelector('.hcta');
+  const dock = document.getElementById('dock'), cta = document.querySelector('.hcta');
   let pastHero = false, atEnd = false;
   const sync = () => { const on = pastHero && !atEnd; dock.classList.toggle('show', on); document.body.classList.toggle('docked', on); };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }, { threshold: .15 }).observe(hero);
+  const onScroll = () => { const v = scrollY > 80; if (v !== pastHero) { pastHero = v; sync(); } };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(cta);
 })();
 </script>
