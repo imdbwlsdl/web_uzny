@@ -355,3 +355,6 @@ html:has(.ptabs) { scroll-padding-top: calc(var(--hd) + 86px); }
 /* 페이지 머리 오른쪽 경로 글씨 작게 */
 .crumb { font-size: 16px; gap: 10px; top: 6px; }
 
+/* v15 : 하위 메뉴 상자 작게 — 남색 선 · 둥근 모서리 없음 */
+.gnb .sub ul { min-width: 180px; padding: 12px 10px; gap: 0; border-top: 0; border-radius: 0; box-shadow: 0 16px 32px rgba(12,9,98,.12); }
+.gnb .sub a { padding: 6px 16px; border-radius: 0; font-size: 16px; line-height: 1.6; }
