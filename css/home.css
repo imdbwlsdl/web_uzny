@@ -550,27 +550,27 @@ html.seen .bh .c { animation: bhUp .8s calc(.1s + var(--k) * .03s) var(--ease) b
 .bh .cover { animation-duration: 1s; }
 .bh .sub { animation-delay: calc(var(--r) + .5s); }
 
-/* v23 : 하단 고정 상담 바 */
-.dock { position: fixed; z-index: 45; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 18px; width: min(820px, calc(100% - 48px)); padding: 10px 10px 10px 14px; background: #fff; border: 1.5px solid var(--navy); border-radius: 999px; box-shadow: 0 18px 40px rgba(12,9,98,.18); transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .45s var(--ease), opacity .3s; }
-.dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-.dk-chip { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 16px; font-weight: 700; }
-.dk-t { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-.dk-t b { font-size: 19px; font-weight: 800; color: var(--ink); }
-.dk-t span { padding-left: 14px; border-left: 1px solid var(--line); font-size: 18px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; }
-.dk-tel { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 800; color: var(--navy); }
-.dk-tel svg { width: 20px; height: 20px; fill: currentColor; }
-.dk-go { flex: none; padding: 14px 26px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 18px; font-weight: 700; transition: background .25s; }
-.dk-go:hover { background: var(--navy-2); }
-/* 바가 떠 있을 때 맨 위로 버튼은 바 위로 */
-body.docked .fab { bottom: 104px; transition: bottom .45s var(--ease); }
+/* v24 : 하단 고정 상담 띠 (화면 아래 전체 폭) */
+.dock { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(12,9,98,.08); transform: translateY(100%); transition: transform .45s var(--ease); }
+.dock.show { transform: none; }
+.dock .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
+.dk-t { display: flex; align-items: center; gap: 14px; min-width: 0; white-space: nowrap; }
+.dk-t b { font-size: 20px; font-weight: 800; color: var(--ink); }
+.dk-s { font-size: 18px; color: var(--sub); }
+.dk-a { display: flex; align-items: center; gap: 28px; flex: none; }
+.dk-tel { display: flex; flex-direction: column; font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.dk-tel small { font-size: 16px; font-weight: 600; color: var(--mute); }
+.dock .btn { height: 52px; padding: 0 28px; }
+body.docked .fab { bottom: 108px; }
 .fab { transition: bottom .45s var(--ease); }
-@media (max-width: 1100px) { .dk-t span { display: none; } }
+body.docked .ft { padding-bottom: 84px; }
+@media (max-width: 1100px) { .dk-s { display: none; } }
 @media (max-width: 720px) {
-  .dock { bottom: 12px; width: calc(100% - 24px); gap: 10px; padding: 8px 8px 8px 16px; }
-  .dk-chip, .dk-t span { display: none; }
+  .dock .wrap { height: 68px; gap: 10px; }
+  .dk-t .chip { display: none; }
   .dk-t b { font-size: 17px; white-space: normal; line-height: 1.3; }
-  .dk-tel { width: 46px; height: 46px; justify-content: center; border-radius: 50%; background: var(--navy-soft); }
-  .dk-tel span { display: none; }
-  .dk-go { padding: 13px 18px; font-size: 17px; }
+  .dk-a { gap: 14px; }
+  .dk-tel { font-size: 16px; } .dk-tel small { display: none; }
+  .dock .btn { height: 46px; padding: 0 18px; font-size: 17px; }
   body.docked .fab { bottom: 84px; }
 }
