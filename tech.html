@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기술 · 공법 | ㈜펜테크</title>
+<title>기술 · 공법 | 펜테크</title>
 <link rel="icon" href="img/favicon.ico" type="image/x-icon">
 <meta name="description" content="루프가드 · 월터가드 · 펜터가드 · 로드가드 · 폴리우레아 · 에어레카 — ㈜펜테크 특허 기술과 시공 공정">
 <link rel="stylesheet" href="css/style.css?v=y18">
@@ -242,7 +242,7 @@
     if (!T.some(t => t.key === k)) k = 'roof';
     tabs.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2 }); } });
     panels.forEach(p => (p.hidden = p.dataset.part !== k));
-    document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | ㈜펜테크`;
+    document.title = `${T.find(t => t.key === k).name} | 기술 · 공법 | 펜테크`;
     /* 공법을 바꾸면 탭 줄이 위에 붙은 자리에서 다시 시작 → 어느 탭이든 글 위치가 같음 */
     if (scroll) {
       /* 위로 부드럽게 올라가면 지나치는 동안 새 공법의 등장 효과가 다 끝나 버림 → 바로 이동 후 효과를 처음부터 다시 */
